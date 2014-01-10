@@ -1,0 +1,24 @@
+
+type: DoubleLock
+
+descr: double lock when debugging diskquota
+
+config: QUOTA_DEBUG
+
+bugfix:
+
+  repo: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
+
+  hash: d7e9711760a17aef3a94fc6dff4759fa5961de25
+
+  source: patterns "CONFIG_.+" "double lock"
+
+  fix-in: code
+
+trace: !!trace |
+    1. fs/quota/dquot.c:894:add_dquot_ref()
+    2. 903: spin_lock(&inode->i_lock);
+    3. [QUOTA_DEBUG] 911: if (unlikely(inode_get_rsv_space(inode) > 0))
+    3.1 1517: inode_get_rsv_space()
+    3.2 1523: spin_lock(&inode->i_lock);
+
