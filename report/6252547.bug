@@ -1,0 +1,44 @@
+
+type: NullDereference
+
+descr:
+    NULL pointer on !OF_IRQ gets dereferenced if IRQ_DOMAIN
+
+    In TWL4030 driver, attempt to register an IRQ domain
+    with a NULL ops structure: ops is de-referenced when
+    registering an IRQ domain, but this field is only set
+    when OF_IRQ.
+
+config: I2C && TWL4030_CORE && IRQ_DOMAIN && !OF_IRQ
+
+bugfix:
+
+  repo: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
+
+  hash: 6252547b8a7acced581b649af4ebf6d65f63a34b
+
+  source: patterns "CONFIG_.+" "end trace"
+
+  fix-in: model, mapping
+
+C-features: DynamicDispatching
+
+trace: !!trace |
+    1. drivers/base/dd.c:203:driver_probe_device()
+    2. 215: ret = really_probe(dev, drv);
+    2.1 108:really_probe()
+    2.2 124: if (dev->bus->probe)
+    2.2.1 drivers/i2c/i2c-core.c:106:i2c_device_probe()
+    2.2.2 124: status = driver->probe(client, i2c_match_id(driver->id_table, client));
+    2.2.2.1 drivers/mfd/twl-core.c:1190:twl_probe()
+    2.2.2.2 [OF_IRQ] 1233: domain.ops = &irq_domain_simple_ops;
+    2.2.2.3 1235: irq_domain_add(&domain);
+    2.2.2.3.1 kernel/irq/irqdomain.c:20:irq_domain_add()
+    2.2.2.3.2 30: irq_domain_for_each_irq(domain, hwirq, irq)
+    2.2.2.3.2.1 include/linux/irqdomain.h:74:irq_domain_to_irq()
+    2.2.2.3.2.2 ERROR(ops == NULL) 77: if (d->ops->to_irq)
+
+links: !!md |
+    * [I2C](http://cateee.net/lkddb/web-lkddb/I2C.html)
+    * [TWL4030](http://www.ti.com/general/docs/wtbu/wtbugencontent.tsp?templateId=6123&contentId=4634&DCMP=WTBU&HQS=ProductBulletin+OT+twl4030)
+
