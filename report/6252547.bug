@@ -40,5 +40,6 @@ trace: !!trace |
 
 links: !!md |
     * [I2C](http://cateee.net/lkddb/web-lkddb/I2C.html)
-    * [TWL4030](http://www.ti.com/general/docs/wtbu/wtbugencontent.tsp?templateId=6123&contentId=4634&DCMP=WTBU&HQS=ProductBulletin+OT+twl4030)
+    * [TWL4030](http://www.ti.com/general/docs/marketurl.tsp?name=twl4030)
+    * [IRQ domain](http://lxr.gwbnsh.net.cn/linux/Documentation/IRQ-domain.txt)
 
