@@ -1,22 +1,16 @@
 
+#include <stdlib.h>
+
 #ifdef CONFIG_TWL4030_CORE
 #define CONFIG_IRQ_DOMAIN
 #endif
 
 #ifdef CONFIG_IRQ_DOMAIN
-struct irq_domain_ops {
-  int __foo;
-};
+static int irq_domain_simple_ops = 1;
 
-static struct irq_domain_ops irq_domain_simple_ops;
-
-struct irq_domain {
-  const struct irq_domain_ops *ops;
-};
-
-void irq_domain_add(struct irq_domain *domain)
+void irq_domain_add(int *ops)
 {
-  int irq = domain->ops->__foo; // ERROR
+  int irq = *ops; // ERROR
 }
 #endif
 
@@ -24,13 +18,13 @@ void irq_domain_add(struct irq_domain *domain)
 static int
 twl_probe()
 {
-  static struct irq_domain domain;
+  int *ops = NULL;
 
 #ifdef CONFIG_OF_IRQ
-  domain.ops = &irq_domain_simple_ops;
+  ops = &irq_domain_simple_ops;
 #endif
 
-  irq_domain_add(&domain);
+  irq_domain_add(ops);
 }
 #endif
 
