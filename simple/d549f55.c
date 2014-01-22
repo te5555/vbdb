@@ -11,7 +11,7 @@ void* vlan_dev_real_dev()
 #else
 void* vlan_dev_real_dev()
 {
-	assert(false);
+	assert(false); // ERROR
 	return NULL;
 }
 #endif
