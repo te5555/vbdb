@@ -1,7 +1,7 @@
 
 type: IndexOutOfBounds
 
-config: PROC_FS && PARISC && DISCONTIGMEM
+config: PARISC && DISCONTIGMEM && PROC_PAGE_MONITOR
 
 descr:
 

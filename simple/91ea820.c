@@ -23,6 +23,7 @@ int node_data[MAX_NUMNODES];
 
 #define PFNNID_MAP_MAX  512     /* support 512GB */
 unsigned char pfnnid_map[PFNNID_MAP_MAX];
+unsigned long max_pfn = PFNNID_MAP_MAX;
 
 int pfn_to_nid(unsigned int pfn)
 {
@@ -52,13 +53,15 @@ void setup_bootmem(void)
 #endif
 }
 
-#ifdef CONFIG_PROC_FS
+#ifdef CONFIG_PROC_PAGE_MONITOR
 int kpageflags_read()
 {
-  unsigned int pfn = 1;
+  unsigned int pfn = 0;
 
-  if (pfn_valid(pfn))
-    ;
+  for (;pfn<max_pfn;pfn++) {
+    if (pfn_valid(pfn))
+      ;
+  }
 
   return 0;
 }
@@ -67,7 +70,7 @@ int kpageflags_read()
 int main()
 {
   setup_bootmem();
-#ifdef CONFIG_PROC_FS
+#ifdef CONFIG_PROC_PAGE_MONITOR
   kpageflags_read();
 #endif
   return 0;

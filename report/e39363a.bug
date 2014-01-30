@@ -20,7 +20,7 @@ bugfix:
 loc: net/
 
 trace: !!trace |
-    . net/core/netpoll.c:1045:netpoll_setup()
+    . call net/core/netpoll.c:1045:netpoll_setup()
     . [!IPV6] 1143: goto put;
     . ERROR 1162: return err;
 

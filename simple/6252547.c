@@ -6,7 +6,7 @@
 #endif
 
 #ifdef CONFIG_IRQ_DOMAIN
-static int irq_domain_simple_ops = 1;
+int irq_domain_simple_ops = 1;
 
 void irq_domain_add(int *ops)
 {
@@ -15,8 +15,7 @@ void irq_domain_add(int *ops)
 #endif
 
 #ifdef CONFIG_TWL4030_CORE
-static int
-twl_probe()
+int twl_probe()
 {
   int *ops = NULL;
 
@@ -28,7 +27,7 @@ twl_probe()
 }
 #endif
 
-int main(int argc, char** argv)
+int main()
 {
 #ifdef CONFIG_TWL4030_CORE
   twl_probe();

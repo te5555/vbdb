@@ -25,7 +25,7 @@ C-features: PointerAliasing
 loc: net/sctp/
 
 trace: !!trace |
-    . net/sctp/ipv6.c:257:sctp_v6_get_dst()
+    . call net/sctp/ipv6.c:257:sctp_v6_get_dst()
     . 265: union sctp_addr *baddr = NULL;
     . 290: dst = ip6_dst_lookup_flow(sk, fl6, NULL, false);
     . 299: if (!IS_ERR(dst))
