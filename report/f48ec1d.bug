@@ -1,0 +1,22 @@
+
+type: UndeclaredIdentifier
+
+descr:
+
+    Undefined reference to macro when !BLK_CGROUP
+    
+    Note that block/cfq-iosched.c is including blk-cgroup.h header file.
+
+config: IOSCHED_CFQ && !BLK_CGROUP
+
+bugfix:
+
+  repo: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
+
+  hash: f48ec1d7885281a9c6cd7779d61f321d1b1fd741
+
+  source: patterns "CONFIG_" "fix" "break" "warning" "-#ifdef" "+#ifdef"
+
+  fix-in: mapping
+
+loc: block/
