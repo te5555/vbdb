@@ -15,10 +15,11 @@ bugfix:
 
   fix-in: code
 
+loc: fs/quota/
+
 trace: !!trace |
     1. fs/quota/dquot.c:894:add_dquot_ref()
     2. 903: spin_lock(&inode->i_lock);
     3. [QUOTA_DEBUG] 911: if (unlikely(inode_get_rsv_space(inode) > 0))
     3.1 1517: inode_get_rsv_space()
     3.2 1523: spin_lock(&inode->i_lock);
-

@@ -30,8 +30,10 @@ bugfix:
 
   fix-in: code
 
+loc: fs/proc/
+
 trace: !!trace |
-    . fs/proc/task_mmu.c:1103:pagemap_read()
+    . call fs/proc/task_mmu.c:1103:pagemap_read()
     . 1130: pm.len = PM_ENTRY_BYTES * (PAGEMAP_WALK_SIZE >> PAGE_SHIFT);
     // pm.len is set to the size of pm.buffer in bytes
     // PM_ENTRY_BYTES = sizeof(pagemap_entry_t)
@@ -40,16 +42,16 @@ trace: !!trace |
     . 1131: pm.buffer = kmalloc(pm.len, GFP_TEMPORARY);
     . 1165: while (count && (start_vaddr < end_vaddr)) {
     . 1175 ret = walk_page_range(start_vaddr, end, &pagemap_walk);
-    .. mm/pagewalk.c:167:walk_page_range()
+    .. call mm/pagewalk.c:167:walk_page_range()
     .. 241: err = walk_pud_range(pgd, addr, next, walk);
-    ... mm/pagewalk.c:72:walk_pud_range()
+    ... call mm/pagewalk.c:72:walk_pud_range()
     ... 92: err = walk_pmd_range(pud, addr, next, walk);
-    .... mm/pagewalk.c:27:walk_pmd_range()
+    .... call mm/pagewalk.c:27:walk_pmd_range()
     .... 50: err = walk->pmd_entry(pmd, addr, next, walk);
-    ..... DISPATCH fs/proc/task_mmu.c:986:pagemap_pte_range()
+    ..... dyn-call fs/proc/task_mmu.c:986:pagemap_pte_range()
     ..... 1007: err = add_to_pagemap(addr, &pme, pm);
     // add_to_pagemap() 905 is the iterator step function for setting entries by walking through the buffer
-    ...... fs/proc/task_mmu.c:905:add_to_pagemap()
+    ...... call fs/proc/task_mmu.c:905:add_to_pagemap()
     ...... 908: pm->buffer[pm->pos++] = *pme;
     ...... 909: if (pm->pos >= pm->len)
     // it compares pos and len, but pos is the index in the array while len is the size of the array in bytes

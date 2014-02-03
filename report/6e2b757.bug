@@ -3,7 +3,7 @@ type: UseAfterFree
 
 descr:
 
-    module_core is referenced after being freed during error cleanup
+    "module_core is referenced after being freed during error cleanup
 
     load_module() allocates memory for the core executable (module_core)
     and the initialization (module_init) code of the new module, and then
@@ -12,7 +12,7 @@ descr:
     mantained across the function. If an error occurs it may happen that 
     load_module() frees module_core and then dereferences `mod', but 
     since `mod' points to the area allocated for module_core, it
-    dereferences already freed memory.
+    dereferences already freed memory."
 
 config: MODULE_UNLOAD && SMP
 
@@ -26,8 +26,10 @@ bugfix:
 
   fix-in: code
 
-trace: !!trace | to-do
-    . kernel/module.c:1861:load_module()
+loc: kernel/
+
+trace: !!trace |
+    . call kernel/module.c:1861:load_module()
     . 1888: if (len > 64 * 1024 * 1024 || (hdr = vmalloc(len)) == NULL)
     // allocates temporary memory area in hdr
     . 1897: if (copy_from_user(hdr, umod, len) != 0) {

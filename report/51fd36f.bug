@@ -1,22 +1,22 @@
 
-type: ArithmeticOverflow
+type: NumericTruncation
 
 descr:
 
-    Overflow when converting usigned long long to long
+    "Truncation error when converting unsigned long long to long
 
     Essentially, the problem is that we try to convert a 64-bit integer
     to a 32-bit one. Variable `time_delta' has type u64 which is always
     64-bit wide. It holds a value in nanoseconds that is converted to
     seconds and stored in a variable of type long. In architectures
     where long is 32-bit wide, time_delta/NSEC_PER_SEC may not fit if
-    time_delta is large enough, thus causing overflow and we end up
-    storing a negative number of seconds.
+    time_delta is large enough, and we end up storing a negative number
+    of seconds.
 
     As a consequence, if the computed expiration time is negative,
-    that causes and infinite loop.
+    that causes and infinite loop."
 
-config: !64BIT && !KTIME_SCALAR
+config: "!64BIT && !KTIME_SCALAR"
 
 bugfix:
 
@@ -31,15 +31,15 @@ bugfix:
 loc: kernel/
 
 trace: !!trace |
-      . kernel/time/tick-sched.c:318:tick_nohz_stop_sched_tick()
+      . call kernel/time/tick-sched.c:318:tick_nohz_stop_sched_tick()
       . 325: u64 time_delta;
       . 332: time_delta = timekeeping_max_deferment();
       . 400: if (time_delta < KTIME_MAX)
       . 401: expires = ktime_add_ns(last_update, time_delta);
-      .. [BITS_PER_LONG != 64 && !KTIME_SCALAR)] kernel/hrtimer.c:280:ktime_add_ns()
+      .. [BITS_PER_LONG != 64 && !KTIME_SCALAR)] call kernel/hrtimer.c:280:ktime_add_ns()
       .. 286: else
       .. 287: unsigned long rem = do_div(nsec, NSEC_PER_SEC);
       // sets nsec to nsec/NSEC_PER_SEC
-      .. 289: tmp = ktime_set((long)nsec, rem);
+      .. ERROR 289: tmp = ktime_set((long)nsec, rem);
       // (long)nsec overflows
 

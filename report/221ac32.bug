@@ -1,8 +1,6 @@
 
 type: WriteOnReadOnly
 
-symptom: SegmentationFault, KernelPanic
-
 descr:
 
     Attempt to set a breakpoint resulted in kernel panic
@@ -24,6 +22,8 @@ bugfix:
   source: patterns "CONFIG_.+" "kernel panic" "\+#if"
 
   fix-in: mapping
+
+loc: arch/powerpc/kernel/
 
 trace: !!trace |
     . arch/powerpc/kernel/kprobes.c:75:arch_arm_kprobe()

@@ -1,9 +1,9 @@
 
-type: DoubleSysfsLink
+type: NotEnoughMemory
 
 descr:
 
-    module loading fails due to attempt to double-registering compat class
+    Module loading fails due to attempt to double-registering compat class
 
     The first time the extcon-class module is loaded it registers a
     compatibility class "switch", which translates in creating "/class/switch"
@@ -26,33 +26,35 @@ bugfix:
   fix-in: code
 
 trace: !!trace |
-    1. drivers/extcon/extcon-class.c:814:extcon_class_init()
-    2. 816: create_extcon_class();
-    2.1 drivers/extcon/extcon-class.c:530:create_extcon_class()
-    2.2 [ANDROID] 539: switch_class = class_compat_register("switch");
-    2.2.1 drivers/base/class.c:519:class_compat_register()
-    2.2.2 526: cls->kobj = kobject_create_and_add(name, &class_kset->kobj);
-    2.2.2.1 lib/kobject.c:645:kobject_create_and_add()
-    2.2.2.2 654: retval = kobject_add(kobj, parent, "%s", name);
-    2.2.2.2.1 lib/kobject.c:336:kobject_add()
-    2.2.2.2.1.1 lib/kobject.c:156:kobject_add_internal()
-    2.2.2.2.1.2 185: error = create_dir(kobj);
-    2.2.2.2.1.2.1  lib/kobject.c:47:create_dir()
-    2.2.2.2.1.2.2 50: error = sysfs_create_dir(kobj);
-    2.2.2.2.1.2.2.1 fs/sysfs/dir.c:746:sysfs_create_dir()
-    2.2.2.2.1.2.2.2 767: error = create_dir(kobj, parent_sd, type, ns, kobject_name(kobj), &sd);
-    2.2.2.2.1.2.2.2.1 679: create_dir()
-    2.2.2.2.1.2.2.2.2 699: rc = sysfs_add_one(&acxt, sd);
-    2.2.2.2.1.2.2.2.2.1 fs/sysfs/dir.c:525:sysfs_add_one()
-    2.2.2.2.1.2.2.2.2.1.1 fs/sysfs/dir.c:456:__sysfs_add_one()
-    2.2.2.2.1.2.2.2.2.1.2 471: ret = sysfs_link_sibling(sd);
-    2.2.2.2.1.2.2.2.2.1.3 473: return ret;
-    2.2.2.2.1.3 192: if (error == -EEXIST)
-    2.2.2.2.1.4 204: return error;
-    2.2.2.3 659: kobj = NULL;
-    2.2.2.4 661: return kobj;
-    2.2.3 529: return NULL;
-    2.3 [ANDROID] 541: return -ENOMEM;
+    . call drivers/extcon/extcon-class.c:814:extcon_class_init()
+    . 816: create_extcon_class();
+    .. call drivers/extcon/extcon-class.c:530:create_extcon_class()
+    .. [ANDROID] 539: switch_class = class_compat_register("switch");
+    ... call drivers/base/class.c:519:class_compat_register()
+    ... 526: cls->kobj = kobject_create_and_add(name, &class_kset->kobj);
+    .... call lib/kobject.c:645:kobject_create_and_add()
+    .... 654: retval = kobject_add(kobj, parent, "%s", name);
+    ..... call lib/kobject.c:336:kobject_add()
+    ...... call lib/kobject.c:156:kobject_add_internal()
+    ...... 185: error = create_dir(kobj);
+    ....... call lib/kobject.c:47:create_dir()
+    ....... 50: error = sysfs_create_dir(kobj);
+    ........ call fs/sysfs/dir.c:746:sysfs_create_dir()
+    ........ 767: error = create_dir(kobj, parent_sd, type, ns, kobject_name(kobj), &sd);
+    ......... 679: create_dir()
+    ......... 699: rc = sysfs_add_one(&acxt, sd);
+    .......... call fs/sysfs/dir.c:525:sysfs_add_one()
+    ........... call fs/sysfs/dir.c:456:__sysfs_add_one()
+    ........... 471: ret = sysfs_link_sibling(sd);
+    ........... 473: return ret;
+    ...... 192: if (error == -EEXIST)
+    ...... 204: return error;
+    .... 659: kobj = NULL;
+    .... 661: return kobj;
+    ... 529: return NULL;
+    .. ERROR [ANDROID] 541: return -ENOMEM;
+
+loc: drivers/extcon/
 
 links: !!md |
     * [Linux compatibility class](http://www.linuxjournal.com/article/6872)

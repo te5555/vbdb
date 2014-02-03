@@ -3,13 +3,13 @@ type: WrongFunArgNum
 
 descr:
 
-Null stub missing parameter when !TRACING
+    "Null stub missing parameter when !TRACING
 
-The actual implementation takes an int argument but
-the null stub, for the case tracing is disabled, does
-not declare it.
+    The actual implementation takes an int argument but
+    the null stub, for the case tracing is disabled, does
+    not declare it."
 
-config: !TRACING
+config: "!TRACING"
 
 bugfix:
 
@@ -21,3 +21,4 @@ bugfix:
 
   fix-in: code
 
+loc: include/linux/

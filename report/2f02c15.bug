@@ -1,8 +1,6 @@
 
 type: UndefinedSymbol
 
-cause: FeatureNotSupported
-
 descr:
 
     Build error due to missing dependency of BCM47XXX on EXTIF
@@ -19,3 +17,4 @@ bugfix:
 
   fix-in: model
 
+loc: arch/mips/

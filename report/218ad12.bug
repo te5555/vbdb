@@ -21,10 +21,11 @@ bugfix:
 
   fix-in: code
 
-trace: !!trace |
-      . include/net/inet_hashtables.h:147:inet_ehash_locks_alloc()
-      . 169: hashinfo->ehash_locks =	kmalloc(size * sizeof(rwlock_t), GFP_KERNEL);
-      . include/net/inet_hashtables.h:180:inet_ehash_locks_free()
-      . 128: if (hashinfo->ehash_locks)
-      . ERROR 192: hashinfo->ehash_locks = NULL;
+loc: include/net/
 
+trace: !!trace |
+    . include/net/inet_hashtables.h:147:inet_ehash_locks_alloc()
+    . 169: hashinfo->ehash_locks =	kmalloc(size * sizeof(rwlock_t), GFP_KERNEL);
+    . include/net/inet_hashtables.h:180:inet_ehash_locks_free()
+    . 128: if (hashinfo->ehash_locks)
+    . ERROR 192: hashinfo->ehash_locks = NULL;

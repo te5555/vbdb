@@ -10,7 +10,7 @@ descr:
     from APIC_init_uniprocessor(). This is not an idempotent operation
     and such a double call causes a kernel panic.
 
-config: SMP
+config: X86 && SMP
 
 bugfix:
 
@@ -22,15 +22,17 @@ bugfix:
 
   fix-in: mapping
 
+loc: arch/x86/kernel/
+
 trace: !!trace |
-    . arch/x86/kernel/smpboot.c:1071:native_smp_prepare_cpus()
+    . call arch/x86/kernel/smpboot.c:1071:native_smp_prepare_cpus()
     . 1095: enable_IR_x2apic();
     . 1098: if (smp_sanity_check(max_cpus) < 0)
-    .. arch/x86/kernel/smpboot.c:954:smp_sanity_check()
+    .. call arch/x86/kernel/smpboot.c:954:smp_sanity_check()
     .. 997: if (!smp_found_config && !acpi_lapic) {
     // do not find SMP configuration, i.e. non-SMP CPU
     .. 1001: if (APIC_init_uniprocessor())
-    ... arch/x86/kernel/apic/apic.c:1616:APIC_init_uniprocessor()
+    ... call arch/x86/kernel/apic/apic.c:1616:APIC_init_uniprocessor()
     ... ERROR 1643: enable_IR_x2apic();
 
 links: !!md |

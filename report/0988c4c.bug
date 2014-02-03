@@ -1,7 +1,5 @@
 
-type: FeatureNotSupported
-
-symptom: AssertionViolation 
+type: AssertionViolation 
 
 descr:
 
@@ -24,16 +22,18 @@ bugfix:
 
   fix-in: code
 
+loc: include/linux/
+
 trace: !!trace |
-    . net/core/dev.c:2602:netif_rx()
+    . call net/core/dev.c:2602:netif_rx()
     // reads a packet from a device driver and queues it to be processed by upper layers
     // at some point netif_receive_skb() will be invoked ...
-    . net/core/dev.c:3039:netif_receive_skb()
+    . call net/core/dev.c:3039:netif_receive_skb()
     . 3067: return __netif_receive_skb(skb);
-    .. net/core/dev.c:2887:__netif_receive_skb()
+    .. call net/core/dev.c:2887:__netif_receive_skb()
     .. 2972: if (vlan_tx_tag_present(skb)) {
     .. 2977: if (vlan_hwaccel_do_receive(&skb)) {
-    ... [!VLAN_8021Q] include/linux/if_vlan.h:169:vlan_hwaccel_do_receive()
+    ... [!VLAN_8021Q] call include/linux/if_vlan.h:169:vlan_hwaccel_do_receive()
     ... ERROR [!VLAN_8021Q] BUG();
 
 links: !!links |

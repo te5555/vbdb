@@ -1,18 +1,18 @@
 
-type: IndexOutOfBounds
+type: OutOfBoundsRead
 
 config: PARISC && DISCONTIGMEM && PROC_PAGE_MONITOR
 
 descr:
 
-    Function incorrectly returning (int)255 on failure causes kernel panic
+    "Function incorrectly returning (int)255 on failure causes kernel panic
 
     The value 0xff is used to mark in pfnnid_map pages that are not
     physically available. But, since pfnnid_map is an array of unsigned values,
     0xff is interpreted as 255 and not as -1. As a result, pfn_to_nid() is
     returning nid=255 for those pages that are not available in physical
     memory. This value is being used by pfn_valid() to index the node_data
-    array, thus reading data out of node_data bounds.
+    array, thus reading data out of node_data bounds."
 
 bugfix:
 
@@ -23,6 +23,8 @@ bugfix:
   source: patterns "fix" "BUG" "kernel panic" "#ifndef" "#ifdef"
 
   fix-in: code
+
+loc: arch/parisc/
 
 trace: !!trace |
     . call arch/parisc/mm/init.c:116:setup_bootmem()
@@ -44,9 +46,7 @@ trace: !!trace |
     ... call include/linux/mmzone.h:759:node_end_pfn()
     .... call arch/parisc/include/asm/mmzone.h:16:NODE_DATA()
     .... ERROR 16: &node_data[nid].pg_data
-    // node_data[255] is most likely out of bounds
-
-loc: arch/parisc/
+    // node_data[255] may be reading out of bounds
 
 links: !!md |
   * [DISCONTIGMEM](http://lwn.net/Articles/439472/)

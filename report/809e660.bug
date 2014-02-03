@@ -17,6 +17,6 @@ bugfix:
 
   source: patterns "CONFIG_" "fix" "+#ifndef" "+#endif"
 
-  fixed-in: mapping
+  fix-in: mapping
 
 loc: arch/arm/

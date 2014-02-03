@@ -23,6 +23,8 @@ bugfix:
 
   fix-in: code
 
+loc: arch/parisc/
+
 trace: !!trace |
     // setup
     . call arch/parisc/mm/init.c:116:setup_bootmem()

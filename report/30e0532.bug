@@ -13,7 +13,7 @@ descr:
     Note that `length' is a local variable hence, prior to
     initialization, it can hold any value.
 
-config: !SECURITY
+config: "!SECURITY"
 
 bugfix:
 
@@ -25,13 +25,15 @@ bugfix:
 
   fix-in: code
 
+loc: fs/reiserfs/
+
 trace: !!trace |
-    1. fs/reiserfs/namei.c:575:reiserfs_create()
-    2. 586: struct reiserfs_security_handle security;
-    3. 596: retval = reiserfs_security_init(dir, inode, &dentry->d_name, &security);
-    3.1 fs/reiserfs/xattr_security.c:56:reiserfs_security_init()
-    3.2 69: error = security_old_inode_init_security(inode, dir, qstr, &sec->name, &sec->value, &sec->length);
-    3.3 79: }
-    3.4 81: if (sec->length && reiserfs_xattrs_initialized(inode->i_sb))
+    . call fs/reiserfs/namei.c:575:reiserfs_create()
+    . 586: struct reiserfs_security_handle security;
+    . 596: retval = reiserfs_security_init(dir, inode, &dentry->d_name, &security);
+    .. call fs/reiserfs/xattr_security.c:56:reiserfs_security_init()
+    .. 69: error = security_old_inode_init_security(inode, dir, qstr, &sec->name, &sec->value, &sec->length);
+    .. 79: }
+    .. ERROR 81: if (sec->length && reiserfs_xattrs_initialized(inode->i_sb))
 
 

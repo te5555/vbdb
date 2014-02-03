@@ -17,4 +17,4 @@ bugfix:
 
   fix-in: code
 
-loc: arch/
+loc: arch/blackfin/

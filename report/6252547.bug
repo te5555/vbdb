@@ -2,12 +2,12 @@
 type: NullDereference
 
 descr:
-    NULL pointer on !OF_IRQ gets dereferenced if IRQ_DOMAIN
+    "NULL pointer on !OF_IRQ gets dereferenced if IRQ_DOMAIN
 
     In TWL4030 driver, attempt to register an IRQ domain
     with a NULL ops structure: ops is de-referenced when
     registering an IRQ domain, but this field is only set
-    when OF_IRQ.
+    when OF_IRQ."
 
 config: I2C && TWL4030_CORE && IRQ_DOMAIN && !OF_IRQ
 
@@ -23,20 +23,22 @@ bugfix:
 
 C-features: DynamicDispatching
 
+loc: include/linux/
+
 trace: !!trace |
-    1. drivers/base/dd.c:203:driver_probe_device()
-    2. 215: ret = really_probe(dev, drv);
-    2.1 108:really_probe()
-    2.2 124: if (dev->bus->probe)
-    2.2.1 drivers/i2c/i2c-core.c:106:i2c_device_probe()
-    2.2.2 124: status = driver->probe(client, i2c_match_id(driver->id_table, client));
-    2.2.2.1 drivers/mfd/twl-core.c:1190:twl_probe()
-    2.2.2.2 [OF_IRQ] 1233: domain.ops = &irq_domain_simple_ops;
-    2.2.2.3 1235: irq_domain_add(&domain);
-    2.2.2.3.1 kernel/irq/irqdomain.c:20:irq_domain_add()
-    2.2.2.3.2 30: irq_domain_for_each_irq(domain, hwirq, irq)
-    2.2.2.3.2.1 include/linux/irqdomain.h:74:irq_domain_to_irq()
-    2.2.2.3.2.2 ERROR(ops == NULL) 77: if (d->ops->to_irq)
+    . call drivers/base/dd.c:203:driver_probe_device()
+    . 215: ret = really_probe(dev, drv);
+    .. 108:really_probe()
+    .. 124: if (dev->bus->probe)
+    ... call drivers/i2c/i2c-core.c:106:i2c_device_probe()
+    ... 124: status = driver->probe(client, i2c_match_id(driver->id_table, client));
+    .... call drivers/mfd/twl-core.c:1190:twl_probe()
+    .... [OF_IRQ] 1233: domain.ops = &irq_domain_simple_ops;
+    .... 1235: irq_domain_add(&domain);
+    ..... call kernel/irq/irqdomain.c:20:irq_domain_add()
+    ..... 30: irq_domain_for_each_irq(domain, hwirq, irq)
+    ...... call include/linux/irqdomain.h:74:irq_domain_to_irq()
+    ...... ERROR(ops == NULL) 77: if (d->ops->to_irq)
 
 links: !!md |
     * [I2C](http://cateee.net/lkddb/web-lkddb/I2C.html)

@@ -1,7 +1,5 @@
 
-type: BhNoIrqs
-
-symptom: Warning
+type: AssertionViolation
 
 descr: 
 
@@ -27,21 +25,23 @@ bugfix:
 
   fix-in: code
 
+loc: kernel/
+
 trace: !!trace |
-    1. net/ipv4/udp.c:1325: udp_poll()
-    2. 1337: spin_lock_irq(&rcvq->lock);
-    2... local_irq_disable();
-    3. 1339: if (udp_checksum_complete(skb)) {
-    3.1 766: udp_checksum_complete()
-    3.2 769: __udp_checksum_complete(skb);
-    3.2.1 761: __udp_checksum_complete();
-    3.2.2 763: return (unsigned short)csum_fold(skb_checksum(skb, 0, skb->len, skb->csum));
-    3.2.2.1 net/core/skbuff.c:1076: skb_checksum()
-    3.2.2.2 1110: kunmap_skb_frag(vaddr); 
-    3.2.2.2.1 include/linux/skbuff.h:1155: kunmap_skb_frag()
-    3.2.2.2.2 [HIGHMEM] 138: local_bh_enable();
-    3.2.2.2.2.1 kernel/softirq.c:138: local_bh_enable()
-    3.2.2.2.2.2 ERROR 140: WARN_ON(irqs_disabled())
+    . call net/ipv4/udp.c:1325: udp_poll()
+    . 1337: spin_lock_irq(&rcvq->lock);
+    // spin_lock_irq implies local_irq_disable()
+    . 1339: if (udp_checksum_complete(skb)) {
+    .. 766: udp_checksum_complete()
+    .. 769: __udp_checksum_complete(skb);
+    ... call net/ipv4/udp.c:761:__udp_checksum_complete();
+    ... 763: return (unsigned short)csum_fold(skb_checksum(skb, 0, skb->len, skb->csum));
+    .... call net/core/skbuff.c:1076: skb_checksum()
+    .... 1110: kunmap_skb_frag(vaddr); 
+    ..... call include/linux/skbuff.h:1155:kunmap_skb_frag()
+    ..... [HIGHMEM] 138: local_bh_enable();
+    ...... call kernel/softirq.c:138:local_bh_enable()
+    ...... ERROR 140: WARN_ON(irqs_disabled())
 
 links: !!md |
     * [Kernel locking](http://www.linuxjournal.com/article/5833)
