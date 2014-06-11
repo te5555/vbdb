@@ -2,6 +2,7 @@
 type: UninitializedVariable
 
 descr:
+   
    Non-initialized buffer causes kernel panic in JFFS2
 
    NOR flash setup function leaves struct field `wbuf_verify' uninitialized,

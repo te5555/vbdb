@@ -3,15 +3,15 @@ type: AssertionViolation
 
 descr: 
 
-    "local_bh_enable() is called with interrupts disabled when HIGHMEM
+    local_bh_enable() is called with interrupts disabled when HIGHMEM
 
     Function udp_poll() acquires a spin lock via spin_lock_irq() before
-    operating on the socket buffer. When a datagram is received the 
+    operating on the socket buffer. When a datagram is received, the 
     checksum computation will call local_bh_enable() if HIGHMEM is 
     enabled. But local_bh_enable() should be called with IRQs enabled,
     and thus the WARN().
 
-    NB: spin_lock_irq() takes a lock and disables interrupts."
+    NB: spin_lock_irq() takes a lock and disables interrupts.
 
 config: HIGHMEM
 

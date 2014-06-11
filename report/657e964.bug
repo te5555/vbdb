@@ -3,13 +3,13 @@ type: AssertionViolation
 
 descr:
 
-    "Unexpected decrement of the preemption counter
+    Unexpected decrement of the preemption counter
 
     __run_timers() executes a task and expects that the preemption count
     before the execution equals the preemption count after the execution.
     When this task is inet_twdr_hangman() the condition is violated: if
     TCP_MD5SIG is enabled we call tcp_put_md5sig_pool(), which entails a 
-    put_cpu()."
+    put_cpu().
 
 config: TCP_MD5SIG && PREEMPT
 

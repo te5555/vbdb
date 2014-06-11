@@ -1,8 +1,6 @@
 
 type: BufferOverflow
 
-config: X86 && ACPI_WMI
-
 descr:
 
     Insufficient buffer length leads to buffer overflow
@@ -13,8 +11,10 @@ descr:
     sizeof(dest) >= strlen(dest) + n + 1; and in this case 4 >= 2 + 2 + 1
     does not hold.
 
-    Note that this bug is *not* caused by just revealed by enabling
+    Note that this bug is *not* revealed by just enabling
     STACKPROTECTOR.
+
+config: X86 && ACPI_WMI
 
 bugfix:
 

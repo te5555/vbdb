@@ -5,9 +5,9 @@ symptom: KernelPanic
 
 descr:
 
-    wrong length units lead to buffer overflow and cause kernel panic
+    Wrong length units lead to buffer overflow and cause kernel panic
 
-    Field `len' units are bytes while field `pos' is an array index ---thus,
+    Field `len' units are bytes while field `pos' is an array index; thus,
     units are bytes/sizeof(pagemap_entry_t). Pagemap walks are using `len' as
     the upper limit for `pos' to iterate the buffer, but clearly `len' is 
     larger than the actual buffer length. If a function tries to fill the

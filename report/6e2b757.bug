@@ -3,16 +3,16 @@ type: UseAfterFree
 
 descr:
 
-    "module_core is referenced after being freed during error cleanup
+    module_core is referenced after being freed during error cleanup
 
     load_module() allocates memory for the core executable (module_core)
-    and the initialization (module_init) code of the new module, and then
+    and the initialization code (module_init) of the new module, then
     copies the image of the module object included in the module text
     segment to module_core. A pointer `mod' to the module object is 
-    mantained across the function. If an error occurs it may happen that 
+    mantained across the function. If an error occurs, it may happen that 
     load_module() frees module_core and then dereferences `mod', but 
     since `mod' points to the area allocated for module_core, it
-    dereferences already freed memory."
+    dereferences already freed memory.
 
 config: MODULE_UNLOAD && SMP
 
@@ -57,4 +57,3 @@ trace: !!trace |
 links: !!md |
    * [Anatomy of Linux loadable kernel modules](http://www.ibm.com/developerworks/library/l-lkm/)
    * _Linking and unlinking modules_. Understanding the Linux kernel. pp. 847 (pdf pp. 863)
-

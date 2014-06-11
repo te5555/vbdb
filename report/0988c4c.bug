@@ -10,7 +10,7 @@ descr:
     vlan_hwaccel_do_receive() is called even if VLAN support is
     disabled---and thus we reach a BUG().
 
-config: "!VLAN_8021Q"
+config: !VLAN_8021Q
 
 bugfix:
 

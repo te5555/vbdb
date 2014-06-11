@@ -3,12 +3,12 @@ type: VoidPointerDereference
 
 descr:
 
-    "Disabling PCI support implies that a void* pointer will be dereferenced
+    Disabling PCI support implies that a void* pointer will be dereferenced
 
     When PCI is disabled VORTEX_PCI(vp) will always return NULL, which is of
     type void*. VORTEX_PCI(vp) is defined by a conditional expression, but 
     the compiler can infer that the pointer returned is always of this type,
-    and emits a warning because it is being dereferenced later on."
+    and emits a warning because it is being dereferenced later on.
 
 config: VORTEX && !PCI
 

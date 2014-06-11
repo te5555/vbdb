@@ -3,14 +3,14 @@ type: AssertionViolation
 
 descr: 
 
-    "Attempt to call a VLAN-related function with VLAN support disabled
+    Attempt to call a VLAN-related function with VLAN support disabled
 
     Network driver ocrdma calls vlan_dev_real_dev() unconditionally. But,
     when !VLAN_8021Q, VLAN functions just go BUG().
     
     The bugfix relies on testing `priv_flags' field for determining if it
     is a VLAN device. This flag is only set by vlan_setup(), which is not
-    called from anywhere unless VLAN_8021Q is set."
+    called from anywhere unless VLAN_8021Q is set.
 
 config: IPV6 && !VLAN_8021Q
 

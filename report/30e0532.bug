@@ -8,12 +8,12 @@ descr:
     initialized by security_old_inode_init_security(), if
     this succeeds. But the mockup implementation of
     security_old_inode_init_security() for !SECURITY
-    succeeds and lefts `length' uninitialized.
+    succeeds and leaves `length' uninitialized.
 
-    Note that `length' is a local variable hence, prior to
-    initialization, it can hold any value.
+    Note that `length' is a local variable. Therefore, prior
+    to initialization, it can hold any value.
 
-config: "!SECURITY"
+config: !SECURITY
 
 bugfix:
 

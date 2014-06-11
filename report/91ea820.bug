@@ -1,18 +1,18 @@
 
 type: OutOfBoundsRead
 
-config: PARISC && DISCONTIGMEM && PROC_PAGE_MONITOR
-
 descr:
 
-    "Function incorrectly returning (int)255 on failure causes kernel panic
+    Function incorrectly returning (int)255 on failure causes kernel panic
 
-    The value 0xff is used to mark in pfnnid_map pages that are not
+    The value 0xff is used to mark pfnnid_map pages that are not
     physically available. But, since pfnnid_map is an array of unsigned values,
     0xff is interpreted as 255 and not as -1. As a result, pfn_to_nid() is
     returning nid=255 for those pages that are not available in physical
     memory. This value is being used by pfn_valid() to index the node_data
-    array, thus reading data out of node_data bounds."
+    array, thus reading data out of node_data bounds.
+
+config: PARISC && DISCONTIGMEM && PROC_PAGE_MONITOR
 
 bugfix:
 

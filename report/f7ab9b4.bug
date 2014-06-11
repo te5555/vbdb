@@ -7,12 +7,14 @@ descr:
 
     The `readpage' field of `shmem_aops' only points to a concrete function
     when TMPFS is enabled, otherwise it points to NULL. GPU driver for
-    Intel i915 depends on SHMEM but not on TMPFS, and makes posisble for
+    Intel i915 depends on SHMEM but not on TMPFS, and makes it possible for
     a NULL readpage() to be dereferenced by read_cache_page().
   
     Related-to: ca9ab10033d190c1ede85fdf456307bdfdabf079
 
 config: DRM_I915 && SHMEM && !TMPFS
+
+C-features: FunctionPointers, PointerAliasing, Structs
 
 bugfix:
 
@@ -23,8 +25,6 @@ bugfix:
   source: patterns "CONFIG_<fid>" "select <fid>" "oops" "kernel panic"
 
   fix-in: model
-
-C-features: FunctionPointers, PointerAliasing, Structs
 
 loc: drivers/gpu/drm/
 

@@ -3,16 +3,16 @@ type: AssertionViolation
 
 descr:
 
-    "Reach warning due to a potential bug handling interrupts
+    Reach warning due to potential bug handling interrupts
 
     SLAB allocator is initialized by start_kernel() with interrupts
     disabled, and during this process we also set gfp flags to GFP_KERNEL.
     If LOCKDEP and other tracing options are enabled, this situation is
-    reported as a potential danger. This could be related with kmalloc
+    reported as a potential danger. This could be related to kmalloc
     apparently re-enabling interrupts if called with __GFP_WAIT.
 
     It seems that this bug was tricky and was finally fixed by commit
-    eb91f1d0a531289e18f5587dc197d12a251c66a3."
+    eb91f1d0a531289e18f5587dc197d12a251c66a3.
 
 keywords: GFP_WAIT; irqs disabled
 
