@@ -1,7 +1,3 @@
-AssertionViolation:
-
-    text: "assertion violation"
-    cwe: 617
 
 BufferOverflow:
 
@@ -13,17 +9,23 @@ Crash:
 
     text: "software crash (fatal error)"
 
-DefinedButNotUsed:
+DeadCode:
 
-    text: "definition is never used"
+    text: "dead code"
     class: CompilerWarning
-    cwe: 563
+    cwe: 561
 
 DoubleLock:
 
     text: "double acquiring lock"
     class: PolicyViolation
     cwe: 764
+
+FatalAssertionViolation:
+
+    text: "assertion violation"
+    class: AssertionViolation
+    cwe: 617
 
 OutOfBoundsRead:
 
@@ -70,6 +72,12 @@ UninitializedVariable:
     class: CompilerWarning
     cwe: 457
 
+UnusedVariable:
+
+    text: "unused variable"
+    class: CompilerWarning
+    cwe: 563
+
 UseAfterFree:
 
     text: "attempt to use a resource after having freed it"
@@ -80,6 +88,12 @@ VoidPointerDereference:
 
     text: "warning: dereferencing `void *' pointer"
     class: CompilerWarning
+
+WeakAssertionViolation:
+
+    text: "assertion violation"
+    class: AssertionViolation
+    cwe: 617
 
 WriteOnReadOnly:
 

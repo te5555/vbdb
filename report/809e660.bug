@@ -1,5 +1,5 @@
 
-type: DefinedButNotUsed
+type: DeadCode
 
 description:
     do_sect_fault defined but not used if ARM_LPAE is enabled
