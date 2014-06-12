@@ -3,16 +3,17 @@ type: WeakAssertionViolation
 
 descr:
 
-    "Reach warning due to a potential bug handling interrupts
+    "Warning due to a call to kmalloc() with flags __GFP_WAIT and interrupts enabled
 
-    SLAB allocator is initialized by start_kernel() with interrupts
-    disabled, and during this process we also set gfp flags to GFP_KERNEL.
-    If LOCKDEP and other tracing options are enabled, this situation is
-    reported as a potential danger. This could be related with kmalloc
-    apparently re-enabling interrupts if called with __GFP_WAIT.
+    The SLAB allocator is initialized by start_kernel() with interrupts
+    disabled. Later in the initialization process, as part of the per-CPU
+    cache initialization performed by setup_cpu_cache(), we try to reserve
+    memory (kmalloc) with flags GFP_KERNEL. GFP_KERNEL implies __GFP_WAIT,
+    which means that the process may sleep while waiting for memory (with
+    interrupts disabled!).
 
-    It seems that this bug was tricky and was finally fixed by commit
-    eb91f1d0a531289e18f5587dc197d12a251c66a3."
+    If LOCKDEP and other tracing/debugging options are enabled, this
+    situation causes a warning."
 
 keywords: GFP_WAIT; irqs disabled
 

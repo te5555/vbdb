@@ -3,7 +3,7 @@ type: UninitializedVariable
 
 descr:
 
-    netpoll_setup() fails returning an uninitialized error code
+    netpoll_setup() returns an uninitialized value (error code)
 
 config: NETPOLL && !IPV6
 
