@@ -5,7 +5,7 @@ descr:
 
     Undefined reference due to missing dependency on I2C
 
-    SND_FSI_AK4642 enables the compilation of ak4642.c, that depends on
+    SND_FSI_AK4642 enables the compilation of ak4642.c, which depends on
     code enabled by I2C. Thus, if I2C is disabled we get a build error.
     The same applies for SND_FSI_DA7210.
 

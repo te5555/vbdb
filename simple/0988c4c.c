@@ -22,6 +22,7 @@ static int __netif_receive_skb()
   if (rand() % 2) {
     vlan_hwaccel_do_receive();
   }
+  return 0;
 }
 
 int netif_receive_skb()

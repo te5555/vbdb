@@ -3,10 +3,10 @@ type: NotEnoughMemory
 
 descr:
 
-    Module loading fails due to attempt to double-registering compat class
+    Module loading fails due to attempt to double-register compat class
 
     The first time the extcon-class module is loaded it registers a
-    compatibility class "switch", which translates in creating "/class/switch"
+    compatibility class "switch", which creates "/class/switch"
     in sysfs. When the module is unloaded, however, this class is not
     deregistered. Therefore, the second attempt to load the module fails as
     it tries to register an already registered compatibility class.

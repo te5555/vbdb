@@ -1,11 +1,9 @@
 
 type: BufferOverflow
 
-config: "!HOTPLUG"
-
 descr:
 
-    "Failing to preserve invariant causes buffer overflow
+    Failing to preserve invariant causes buffer overflow
 
     Function add_uevent_var() shall guarantee that env->buflen > 0
     when it succeeds (i.e. returns 0). However, if !HOTPLUG this
@@ -14,7 +12,9 @@ descr:
     input_add_uevent_modalias_var() after the env was initialized 
     executes env->buf[env->buflen - 1] = 'x'. The array index is -1,
     since env->buflen == 0, and this statement overwrites env->envp_idx
-    which is located right before env->buf in the stack."
+    which is located right before env->buf in the stack.
+
+config: !HOTPLUG
 
 C-features: FunctionPointers, PointerArithmetic, Structs
 

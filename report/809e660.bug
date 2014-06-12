@@ -1,7 +1,8 @@
 
 type: DefinedButNotUsed
 
-description:
+descr:
+    
     do_sect_fault defined but not used if ARM_LPAE is enabled
 
     Apparently, at some point do_page_fault replaced do_sect_fault

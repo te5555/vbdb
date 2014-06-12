@@ -1,11 +1,9 @@
 
 type: NullDereference
 
-config: "X86_32 && NUMA && PCI"
-
 descr: 
 
-    "NULL pointer deference due to invalid cast in x86 NUMA
+    NULL pointer deference due to invalid cast in x86 NUMA
 
     In x86-32bit NUMA, the map from PCI bus number to NUMA node is an
     unsigned char array. Invalid entries are marked with (unsigned char)-1,
@@ -17,7 +15,9 @@ descr:
     and otherwise left to NULL. If we get such an invalud NUMA node 255, and
     it turns out that 255 >= nr_node_ids, then node_to_cpumask_map[255] will
     be NULL, and we get a NULL pointer dereference when local_cpus_show() tries
-    to print the CPU mask."
+    to print the CPU mask.
+
+config: X86_32 && NUMA && PCI
 
 C-features: FunctionPointers, Structs
 

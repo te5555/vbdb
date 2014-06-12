@@ -5,7 +5,7 @@ descr:
 
     Undefined reference to macro when !BLK_CGROUP
     
-    Note that block/cfq-iosched.c is including blk-cgroup.h header file.
+    Note that block/cfq-iosched.c includes blk-cgroup.h.
 
 config: IOSCHED_CFQ && !BLK_CGROUP
 

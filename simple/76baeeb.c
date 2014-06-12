@@ -8,6 +8,7 @@
   /* #define NR_CPUS 64 */
 typedef unsigned long cpumask_t;
 
+cpumask_t cpu_none_mask = 0;
 cpumask_t cpu_online_mask = 0;
 
 #ifdef CONFIG_NUMA
