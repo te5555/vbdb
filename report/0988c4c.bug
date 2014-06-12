@@ -3,14 +3,14 @@ type: FatalAssertionViolation
 
 descr:
 
-    fail to process a VLAN packet with not VLAN support
+    Fail to process a VLAN packet without VLAN support
 
     When the kernel is not configured to support VLANs and we receive
-    a tagged VLAN packed through a network interface, eventually
-    vlan_hwaccel_do_receive() even if VLAN support is disabled ---and
-    thus we reach a BUG().
+    a tagged VLAN packet through a network interface, eventually
+    vlan_hwaccel_do_receive() is called even if VLAN support is
+    disabled---and thus we reach a BUG().
 
-config: "!VLAN_8021Q"
+config: !VLAN_8021Q
 
 bugfix:
 

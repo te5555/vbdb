@@ -3,9 +3,9 @@ type: UndefinedSymbol
 
 descr:
 
-    undefined reference to cryptographic function
+    Undefined reference to cryptographic function
     
-    Function test_cipher() depends on crypto_alloc_ablkcipher()
+    Function test_cipher() depends on crypto_alloc_ablkcipher(),
     which is only available when CRYPTO_BLKCIPHER is enabled.
 
 config: CRYPTO_TEST && !CRYPTO_BLKCIPHER

@@ -3,7 +3,7 @@ type: NumericTruncation
 
 descr:
 
-    "Truncation error when converting unsigned long long to long
+    Truncation error when converting unsigned long long to long
 
     Essentially, the problem is that we try to convert a 64-bit integer
     to a 32-bit one. Variable `time_delta' has type u64 which is always
@@ -14,9 +14,9 @@ descr:
     of seconds.
 
     As a consequence, if the computed expiration time is negative,
-    that causes and infinite loop."
+    this causes an infinite loop.
 
-config: "!64BIT && !KTIME_SCALAR"
+config: !64BIT && !KTIME_SCALAR
 
 bugfix:
 

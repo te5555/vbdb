@@ -3,7 +3,7 @@ type: UndefinedSymbol
 
 descr:
 
-    Selecting ACPI_VIDEO but not its dependencies causes build error
+    Selecting ACPI_VIDEO but not its dependencies causes a build error
 
     Config option STUB_POULSBO will select ACPI_VIDEO if ACPI is enabled,
     but it does not make sure that ACPI_VIDEO dependencies are met as well.

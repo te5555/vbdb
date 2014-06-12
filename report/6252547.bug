@@ -2,12 +2,12 @@
 type: NullDereference
 
 descr:
-    "NULL pointer on !OF_IRQ gets dereferenced if IRQ_DOMAIN
+    NULL pointer on !OF_IRQ gets dereferenced if IRQ_DOMAIN
 
     In TWL4030 driver, attempt to register an IRQ domain
     with a NULL ops structure: ops is de-referenced when
     registering an IRQ domain, but this field is only set
-    when OF_IRQ."
+    when OF_IRQ.
 
 config: TWL4030_CORE && !OF_IRQ
 

@@ -3,20 +3,20 @@ type: NotEnoughMemory
 
 descr:
 
-    "Network interface will fail to go up when !ZONE_DMA
+    Network interface will fail to go up when !ZONE_DMA
 
     If !ZONE_DMA, __alloc_pages_nodemask() will return NULL when asked
-    for DMA memory, resulting in a driver failure."
+    for DMA memory, resulting in a driver failure.
 
 discussion:
 
-    "By the time this patch-fix was submitted the behavior was somehow fixed.
+    By the time this patch-fix was submitted the behavior was somehow fixed.
     The bug appears for the first time in a197b59ae6e8bee56fcef37ea2482dc08414e2ac.
     When asked for DMA memory (there are devices that cannot derefence high memory
-    due to hardware limitations), if !ZONE_DMA __alloc_pages_nodemask() will simply
-    return memory from any region, which may case problems to these devices.
+    due to hardware limitations), if !ZONE_DMA, __alloc_pages_nodemask() will simply
+    return memory from any region, which may cause problems to these devices.
     However, it turns out that many driver developers were using GFP_DMA by default,
-    so these drivers were broken after this patch and it had to be reverted."
+    so these drivers were broken after this patch and it had to be reverted.
 
 keywords: DMA, malloc, net, ep93xx_eth, driver
 

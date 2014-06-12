@@ -6,12 +6,12 @@ descr:
     Attempt to set a breakpoint resulted in kernel panic
 
     Kprobes allows you to break into any kernel routine by modifying the 
-    OPCODE of an instruction (Kernel's text pages). In PPC32 kernel text
+    OPCODE of an instruction (Kernel's text pages). In PPC32, kernel text
     pages are write-protected even if KPROBES is enabled. Thus, when
     arch_arm_kprobes() attempts to set a breakpoint, i.e. to write a
     kernel text address, this causes a segmentation fault.
 
-config: "!PPC64 && KPROBES && !KGDB && !XMON && !BDI_SWITCH"
+config: !PPC64 && KPROBES && !KGDB && !XMON && !BDI_SWITCH
 
 bugfix:
 

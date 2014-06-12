@@ -43,6 +43,7 @@ int pfn_valid(unsigned int pfn)
 #endif
 
 #ifndef CONFIG_DISCONTIGMEM
+#define max_pfn 0
 #define pfn_valid(pfn)		(1)
 #endif /* CONFIG_DISCONTIGMEM */
 

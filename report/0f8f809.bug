@@ -3,20 +3,20 @@ type: OutOfBoundsRead
 
 descr:
 
-    "Array is accessed out of its bounds in some configurations
+    Array is accessed out of its bounds in some configurations
 
     The length of `kmem_caches' is KMALLOC_SHIFT_HIGH + 1, while
     init_node_lock_keys() iterates on this array using the value
     PAGE_SHIFT + MAX_ORDER as upper-bound. Actually,
     KMALLOC_SHIFT_HIGH is a configuration-dependent value defined
     as min((MAX_ORDER + PAGE_SHIFT - 1),25). For configurations
-    where MAX_ORDER + PAGE_SHIFT - 1 > 25, the lenght of `kmem_caches'
-    is cut to 26, and init_node_lock_keys() will be accessing this
+    where MAX_ORDER + PAGE_SHIFT - 1 > 25, the length of `kmem_caches'
+    is cut to 26, and init_node_lock_keys() will access this
     array out of its bounds.
     
     The bug shows up for LOCKDEP && SLAB, if some additional
     configuration like PPC_256K_PAGES && FORCE_MAX_ZONEORDER=11
-    makes MAX_ORDER + PAGE_SHIFT - 1 > 25."
+    makes MAX_ORDER + PAGE_SHIFT - 1 > 25.
 
 config: LOCKDEP && SLAB && !SLOB && PPC_256K_PAGES && FORCE_MAX_ZONEORDER=11
 

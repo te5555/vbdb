@@ -5,6 +5,7 @@
 
 #include <errno.h>
 #include <stdlib.h>
+#include <string.h>
 
 #ifdef CONFIG_SYSFS
 static const char *linked = NULL;

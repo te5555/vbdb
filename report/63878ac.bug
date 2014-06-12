@@ -3,14 +3,14 @@ type: FatalAssertionViolation
 
 descr:
 
-    "Function pointer left uninitialized when power management is disabled
+    Function pointer left uninitialized when power management is disabled
 
-    Initialization procedure omap_sram_init() lefts 
-    _omap3_sram_configure_core_dpll uninitialized ---set to NULL by
-    default according to ANSI C, if PM is disabled. When
+    Initialization procedure omap_sram_init() left
+    _omap3_sram_configure_core_dpll uninitialized (set to NULL by
+    default, according to ANSI C), if PM is disabled. When
     omap3_configure_core_dpll() is called, also as part of the
     initialization procedure, we reach an assertion requiring this
-    function pointer to be non-null."
+    function pointer to be non-null.
 
 config: ARCH_OPAM3 && !PM
 
