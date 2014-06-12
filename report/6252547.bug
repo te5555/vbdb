@@ -38,7 +38,7 @@ trace: !!trace |
     ..... call kernel/irq/irqdomain.c:20:irq_domain_add()
     ..... 30: irq_domain_for_each_irq(domain, hwirq, irq)
     ...... call include/linux/irqdomain.h:74:irq_domain_to_irq()
-    ...... ERROR(ops == NULL) 77: if (d->ops->to_irq)
+    ...... ERROR 77: if (d->ops->to_irq)
 
 links: !!md |
     * [I2C](http://cateee.net/lkddb/web-lkddb/I2C.html)
