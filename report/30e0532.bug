@@ -13,7 +13,7 @@ descr:
     Note that `length' is a local variable hence, prior to
     initialization, it can hold any value.
 
-config: "!SECURITY"
+config: "REISERFS_FS_SECURITY && !SECURITY"
 
 bugfix:
 

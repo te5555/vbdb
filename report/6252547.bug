@@ -9,7 +9,7 @@ descr:
     registering an IRQ domain, but this field is only set
     when OF_IRQ."
 
-config: I2C && TWL4030_CORE && IRQ_DOMAIN && !OF_IRQ
+config: TWL4030_CORE && !OF_IRQ
 
 bugfix:
 
