@@ -30,9 +30,9 @@ trace: !!trace |
     . 215: ret = really_probe(dev, drv);
     .. 108:really_probe()
     .. 124: if (dev->bus->probe)
-    ... call drivers/i2c/i2c-core.c:106:i2c_device_probe()
+    ... dyn-call drivers/i2c/i2c-core.c:106:i2c_device_probe()
     ... 124: status = driver->probe(client, i2c_match_id(driver->id_table, client));
-    .... call drivers/mfd/twl-core.c:1190:twl_probe()
+    .... dyn-call drivers/mfd/twl-core.c:1190:twl_probe()
     .... [OF_IRQ] 1233: domain.ops = &irq_domain_simple_ops;
     .... 1235: irq_domain_add(&domain);
     ..... call kernel/irq/irqdomain.c:20:irq_domain_add()
