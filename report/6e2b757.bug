@@ -38,7 +38,7 @@ trace: !!trace |
     // find the index of the '.gnu.linkonce.this_module' section, which contains an image of the module structure
     . 1950: mod = (void *)sechdrs[modindex].sh_addr;
     // and make mod point to it
-    . [MODULE_UNLOAD && SMP] 2019: mod->refptr = percpu_modalloc(sizeof(local_t), __alignof__(local_t),
+    . 2019: mod->refptr = percpu_modalloc(sizeof(local_t), __alignof__(local_t),
     . 2045: ptr = module_alloc_update_bounds(mod->core_size);
     . 2051: mod->module_core = ptr;
     . 2053: ptr = module_alloc_update_bounds(mod->init_size);
@@ -52,7 +52,7 @@ trace: !!trace |
     . 2291: module_free(mod, mod->module_init);
     . 2293: module_free(mod, mod->module_core);
     // mod was pointing to module_core, which is now freed
-    . ERROR [MODULE_UNLOAD && SMP] 2298: percpu_modfree(mod->refptr);
+    . ERROR 2298: percpu_modfree(mod->refptr);
 
 links: !!md |
    * [Anatomy of Linux loadable kernel modules](http://www.ibm.com/developerworks/library/l-lkm/)
