@@ -8,7 +8,7 @@ descr:
    NOR flash setup function leaves struct field `wbuf_verify' uninitialized,
    but this buffer is used when JFFS2_FS_WBUF_VERIFY is enabled.
 
-config: JFFS2_FS_WBUF_VERIFY
+config: "JFFS2_FS_WBUF_VERIFY"
 
 C-features: FunctionPointers, Structs
 

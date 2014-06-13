@@ -5,7 +5,7 @@ descr:
 
     Build error due to missing dependency of BCM47XXX on EXTIF
 
-config: BCM47XX && !SSB_DRIVER_EXTIF
+config: "BCM47XX && !SSB_DRIVER_EXTIF"
 
 bugfix:
 

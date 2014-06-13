@@ -16,7 +16,7 @@ descr:
     As a consequence, if the computed expiration time is negative,
     this causes an infinite loop.
 
-config: !64BIT && !KTIME_SCALAR
+config: "!64BIT && !KTIME_SCALAR"
 
 bugfix:
 

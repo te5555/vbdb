@@ -7,7 +7,7 @@ descr:
     
     Note that block/cfq-iosched.c includes blk-cgroup.h.
 
-config: IOSCHED_CFQ && !BLK_CGROUP
+config: "IOSCHED_CFQ && !BLK_CGROUP"
 
 bugfix:
 

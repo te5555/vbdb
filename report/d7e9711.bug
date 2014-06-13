@@ -5,7 +5,7 @@ descr:
   
     Double lock when debugging diskquota
 
-config: QUOTA_DEBUG
+config: "QUOTA_DEBUG"
 
 bugfix:
 

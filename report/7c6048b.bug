@@ -9,7 +9,7 @@ descr:
     but it does not make sure that ACPI_VIDEO dependencies are met as well.
     Note that Kconfig will not select dependencies automatically.
 
-config: STUB_POULSBO && ACPI_VIDEO && !BACKLIGHT_CLASS_DEVICE
+config: "STUB_POULSBO && ACPI_VIDEO && !BACKLIGHT_CLASS_DEVICE"
 
 bugfix:
 

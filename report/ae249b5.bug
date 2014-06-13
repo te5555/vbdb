@@ -11,7 +11,7 @@ descr:
     relies on pfn_to_nid(). The pfn_to_nid() function incorrectly bugs
     on pages that are not physically available.
 
-config: PARISC && DISCONTIGMEM && PROC_PAGE_MONITOR
+config: "PARISC && DISCONTIGMEM && PROC_PAGE_MONITOR"
 
 bugfix:
 

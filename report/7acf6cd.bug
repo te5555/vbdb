@@ -5,7 +5,7 @@ descr:
 
     Dereferencing uninitialized pointer causes Kernel crash
 
-config: UNIX98_PTYS && DEVPTS_MULTIPLE_INSTANCES
+config: "UNIX98_PTYS && DEVPTS_MULTIPLE_INSTANCES"
 
 C-features: FunctionPointers
 

@@ -8,7 +8,7 @@ descr:
     Apparently, at some point do_page_fault replaced do_sect_fault
     in ARM_LPAE configurations.
 
-config: ARM_LPAE
+config: "ARM_LPAE"
 
 bugfix:
 

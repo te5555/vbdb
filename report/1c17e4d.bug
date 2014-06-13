@@ -5,7 +5,7 @@ descr:
 
     An uninitialized string may be displayed if !CONFIG_RCU_FAST_NO_HZ.
 
-config: TREE_RCU && RCU_CPU_STALL_INFO && !RCU_FAST_NO_HZ
+config: "TREE_RCU && RCU_CPU_STALL_INFO && !RCU_FAST_NO_HZ"
 
 bugfix:
 

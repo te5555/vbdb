@@ -14,7 +14,7 @@ descr:
     since `mod' points to the area allocated for module_core, it
     dereferences already freed memory.
 
-config: MODULE_UNLOAD && SMP
+config: "MODULE_UNLOAD && SMP"
 
 bugfix:
 

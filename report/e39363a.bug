@@ -5,7 +5,7 @@ descr:
 
     netpoll_setup() returns an uninitialized value (error code)
 
-config: NETPOLL && !IPV6
+config: "NETPOLL && !IPV6"
 
 bugfix:
 

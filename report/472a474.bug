@@ -10,7 +10,7 @@ descr:
     from APIC_init_uniprocessor(). This is not an idempotent operation
     and such a double call causes a kernel panic.
 
-config: X86 && SMP
+config: "X86 && SMP"
 
 bugfix:
 

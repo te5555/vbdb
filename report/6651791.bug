@@ -9,7 +9,7 @@ descr:
     code enabled by I2C. Thus, if I2C is disabled we get a build error.
     The same applies for SND_FSI_DA7210.
 
-config: (SND_FSI_AK4642 || SND_FSI_DA7210) && !I2C
+config: "(SND_FSI_AK4642 || SND_FSI_DA7210) && !I2C"
 
 bugfix:
 

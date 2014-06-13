@@ -12,7 +12,7 @@ descr:
     memory. This value is being used by pfn_valid() to index the node_data
     array, thus reading data out of node_data bounds.
 
-config: PARISC && DISCONTIGMEM && PROC_PAGE_MONITOR
+config: "PARISC && DISCONTIGMEM && PROC_PAGE_MONITOR"
 
 bugfix:
 

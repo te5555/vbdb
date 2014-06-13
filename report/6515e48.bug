@@ -8,7 +8,7 @@ descr:
   Weaker generic dependencies on ARCH_OMAP2 were allowing, for instance,
   to make use of omap24xx_* functions without enabling support for OMAP2420.
 
-config: MACH_OMAP_H4 && !ARCH_OMAP2420
+config: "MACH_OMAP_H4 && !ARCH_OMAP2420"
 
 bugfix:
 

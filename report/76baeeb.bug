@@ -17,7 +17,7 @@ descr:
     be NULL, and we get a NULL pointer dereference when local_cpus_show() tries
     to print the CPU mask.
 
-config: X86_32 && NUMA && PCI
+config: "X86_32 && NUMA && PCI"
 
 C-features: FunctionPointers, Structs
 

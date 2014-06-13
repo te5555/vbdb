@@ -18,7 +18,7 @@ descr:
     configuration like PPC_256K_PAGES && FORCE_MAX_ZONEORDER=11
     makes MAX_ORDER + PAGE_SHIFT - 1 > 25.
 
-config: LOCKDEP && SLAB && !SLOB && PPC_256K_PAGES && FORCE_MAX_ZONEORDER=11
+config: "LOCKDEP && SLAB && !SLOB && PPC_256K_PAGES && FORCE_MAX_ZONEORDER=11"
 
 bugfix:
 

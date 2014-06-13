@@ -11,9 +11,9 @@ descr:
     enabled. But local_bh_enable() should be called with IRQs enabled,
     and thus the WARN().
 
-    NB: spin_lock_irq() takes a lock and disables interrupts.
+    Note that spin_lock_irq() takes a lock and disables interrupts.
 
-config: HIGHMEM
+config: "HIGHMEM"
 
 bugfix:
 

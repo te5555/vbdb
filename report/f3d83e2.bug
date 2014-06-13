@@ -14,7 +14,7 @@ descr:
     Note that this bug is *not* revealed by just enabling
     STACKPROTECTOR.
 
-config: X86 && ACPI_WMI
+config: "X86 && ACPI_WMI"
 
 bugfix:
 

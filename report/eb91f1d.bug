@@ -17,7 +17,7 @@ descr:
 
 keywords: GFP_WAIT; irqs disabled
 
-config: SLAB && LOCKDEP && TRACE_IRQFLAGS && PROVE_LOCKING && NUMA
+config: "SLAB && LOCKDEP && TRACE_IRQFLAGS && PROVE_LOCKING && NUMA"
 
 bugfix:
 

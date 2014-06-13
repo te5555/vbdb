@@ -13,10 +13,10 @@ descr:
     larger than the actual buffer length. If a function tries to fill the
     buffer taking `len' as a boundary, that will cause a buffer overflow.
     
-    NB: PROC_PAGE_MONITOR enables monitoring of memory utilization via the
-        /proc file system, one of these files is /proc/pid/pagemap.
+    Note that PROC_PAGE_MONITOR enables monitoring of memory utilization via
+    the /proc file system, one of these files is /proc/pid/pagemap.
 
-config: PROC_PAGE_MONITOR
+config: "PROC_PAGE_MONITOR"
 
 C-features: FunctionPointers
 

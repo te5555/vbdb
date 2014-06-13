@@ -8,7 +8,7 @@ descr:
     In the second iteration of the while loop, when i==8, the memory being
     accessed buf+64/sizeof(__u64) is out of the bounds of the buf array.
 
-config: S390 && S390_PRNG
+config: "S390 && S390_PRNG"
 
 bugfix:
 

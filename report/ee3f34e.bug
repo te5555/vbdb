@@ -8,7 +8,7 @@ descr:
     Pointer `dst' may be NULL and, if SCTP_DEBUG_PRINTK is enabled,
     is dereferenced by a call to printk.
 
-config: IP_SCTP && IPV6 && SCTP_DBG_MSG
+config: "IP_SCTP && IPV6 && SCTP_DBG_MSG"
 
 bugfix:
 

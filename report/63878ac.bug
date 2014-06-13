@@ -12,7 +12,7 @@ descr:
     initialization procedure, we reach an assertion requiring this
     function pointer to be non-null.
 
-config: ARCH_OPAM3 && !PM
+config: "ARCH_OPAM3 && !PM"
 
 C-features: FunctionPointers, Structs
 

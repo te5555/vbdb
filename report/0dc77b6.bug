@@ -13,7 +13,7 @@ descr:
 
 keywords: android, sysfs, warning
 
-config: EXTCON && SYSFS && ANDROID
+config: "EXTCON && SYSFS && ANDROID"
 
 bugfix:
 

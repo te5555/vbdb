@@ -10,7 +10,7 @@ descr:
     the compiler can infer that the pointer returned is always of this type,
     and emits a warning because it is being dereferenced later on.
 
-config: VORTEX && !PCI
+config: "VORTEX && !PCI"
 
 bugfix:
 

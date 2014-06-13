@@ -9,7 +9,7 @@ descr:
     the null stub, for the case when tracing is disabled, does
     not declare it.
 
-config: !TRACING
+config: "!TRACING"
 
 bugfix:
 

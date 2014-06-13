@@ -10,9 +10,9 @@ descr:
     Intel i915 depends on SHMEM but not on TMPFS, and makes it possible for
     a NULL readpage() to be dereferenced by read_cache_page().
   
-    Related-to: ca9ab10033d190c1ede85fdf456307bdfdabf079
+    Related to commit ca9ab10033d190c1ede85fdf456307bdfdabf079
 
-config: DRM_I915 && SHMEM && !TMPFS
+config: "DRM_I915 && SHMEM && !TMPFS"
 
 C-features: FunctionPointers, PointerAliasing, Structs
 

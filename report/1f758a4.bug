@@ -20,7 +20,7 @@ discussion:
 
 keywords: DMA, malloc, net, ep93xx_eth, driver
 
-config: EP93XX_ETH && !ZONE_DMA
+config: "EP93XX_ETH && !ZONE_DMA"
 
 bugfix:
 
@@ -34,7 +34,8 @@ bugfix:
 
 loc: drivers/net/arm/
 
-trace: !!trace | ref a197b59ae6e8bee56fcef37ea2482dc08414e2ac
+trace: !!trace |
+    // ref a197b59ae6e8bee56fcef37ea2482dc08414e2ac
     . call drivers/net/arm/ep93xx_eth.c:650:ep93xx_open()
     . 655: if (ep93xx_alloc_buffers(ep))
     .. call drivers/net/arm/ep93xx_eth.c:492:ep93xx_alloc_buffers()

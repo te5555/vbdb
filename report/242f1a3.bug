@@ -8,7 +8,7 @@ descr:
     Function test_cipher() depends on crypto_alloc_ablkcipher(),
     which is only available when CRYPTO_BLKCIPHER is enabled.
 
-config: CRYPTO_TEST && !CRYPTO_BLKCIPHER
+config: "CRYPTO_TEST && !CRYPTO_BLKCIPHER"
 
 bugfix:
 

@@ -12,7 +12,7 @@ descr:
     is a VLAN device. This flag is only set by vlan_setup(), which is not
     called from anywhere unless VLAN_8021Q is set.
 
-config: IPV6 && !VLAN_8021Q
+config: "IPV6 && !VLAN_8021Q"
 
 bugfix:
 

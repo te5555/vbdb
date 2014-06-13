@@ -11,7 +11,7 @@ descr:
     arch_arm_kprobes() attempts to set a breakpoint, i.e. to write a
     kernel text address, this causes a segmentation fault.
 
-config: !PPC64 && KPROBES && !KGDB && !XMON && !BDI_SWITCH
+config: "!PPC64 && KPROBES && !KGDB && !XMON && !BDI_SWITCH"
 
 bugfix:
 
