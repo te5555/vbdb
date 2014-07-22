@@ -1,5 +1,5 @@
 
-type: UnsafeCast
+type: IncompatibleType
 
 descr:
 
