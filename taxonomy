@@ -27,6 +27,12 @@ FatalAssertionViolation:
     class: AssertionViolation
     cwe: 617
 
+IncompatibleType:
+
+    text: "incompatible types"
+    class: TypeError
+    cwe: 843
+
 OutOfBoundsRead:
 
     text: "read out of the intended bounds"
@@ -71,6 +77,12 @@ UninitializedVariable:
     text: "use of variable before initialization"
     class: CompilerWarning
     cwe: 457
+
+UnsafeCast:
+
+    text: "unsafe cast"
+    class: CompilerWarning
+    cwe: 704
 
 UnusedVariable:
 
