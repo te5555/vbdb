@@ -30,7 +30,7 @@ FatalAssertionViolation:
 IncompatibleType:
 
     text: "incompatible types"
-    class: TypeError
+    class: CompilerWarning
     cwe: 843
 
 OutOfBoundsRead:
