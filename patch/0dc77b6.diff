@@ -1,0 +1,25 @@
+diff --git a/simple/0dc77b6.c b/simple/0dc77b6.c
+--- a/simple/0dc77b6.c
++++ b/simple/0dc77b6.c
+@@ -69,6 +69,11 @@
+ 
+   return cls;
+ }
++
++void class_compat_unregister(struct class_compat *cls)
++{
++  free(cls);
++}
+ #endif
+ 
+ #ifdef CONFIG_EXTCON
+@@ -93,6 +98,9 @@
+ 
+ static void extcon_class_exit(void)
+ {
++#if defined(CONFIG_ANDROID)
++    class_compat_unregister(switch_class);
++#endif
+   return;
+ }
+ #endif
