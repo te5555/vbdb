@@ -69,6 +69,11 @@ struct class_compat *class_compat_register(const char *name)
 
   return cls;
 }
+
+void class_compat_unregister(const char *name)
+{
+  free(name);
+}
 #endif
 
 #ifdef CONFIG_EXTCON
