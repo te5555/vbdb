@@ -1,0 +1,12 @@
+diff --git a/simple/30e0532.c b/simple/30e0532.c
+--- a/simple/30e0532.c
++++ b/simple/30e0532.c
+@@ -14,7 +14,7 @@
+ #else
+ static inline int security_old_inode_init_security(int *len)
+ {
+-  return 0;
++  return -EOPNOTSUPP;
+ }
+ #endif
+ 
