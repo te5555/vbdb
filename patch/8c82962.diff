@@ -1,19 +1,6 @@
 diff --git a/simple/8c82962.c b/simple/8c82962.c
 --- a/simple/8c82962.c
 +++ b/simple/8c82962.c
-@@ -4,7 +4,11 @@
- 
- #ifdef CONFIG_PROC_PAGE_MONITOR
- 
--#define PM_ENTRY_BYTES sizeof(long)
-+typedef struct {
-+	u64 pme;
-+} pagemap_entry_t;
-+
-+#define PM_ENTRY_BYTES sizeof(pagemap_entry_t)
- #define PM_END_OF_BUFFER 1
- #define NUM_ENTRIES 10
- 
 @@ -38,8 +42,8 @@
  }
  
