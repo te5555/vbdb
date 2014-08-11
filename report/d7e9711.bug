@@ -24,4 +24,4 @@ trace: !!trace |
     . 903: spin_lock(&inode->i_lock);
     . 911: if (unlikely(inode_get_rsv_space(inode) > 0))
     . 1517: inode_get_rsv_space()
-    . 1523: spin_lock(&inode->i_lock);
+    . ERROR 1523: spin_lock(&inode->i_lock);
