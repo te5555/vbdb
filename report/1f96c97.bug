@@ -1,0 +1,30 @@
+
+type: UnusedVariable
+
+descr:
+
+    Variable *gdp is only used if EXT2FS_ENABLE_SWAPFS is enabled.
+
+keywords: 
+
+config: !EXT2FS_ENABLE_SWAPFS
+
+bugfix:
+
+  repo: git://git.busybox.net/busybox
+
+  hash: 1f96c979844ae6ecdd5ce009f961de9205890910
+
+  source: patterns "ENABLE_.+" "unused"
+
+  fix-in: mapping
+
+trace: !!trace |
+    . call /ext2fs/ind_block.c:62:ext2fs_open()
+    .. call /ext2fs/ind_block.c:81:ext2fs_open2()
+    .. 92: struct ext2_group_desc *gdp;
+    .. [EXT2FS_ENABLE_SWAPFS] 279: gdp = dest;
+
+loc: e2fsprogs/ext2fs/
+
+links: 
