@@ -18,7 +18,7 @@ bugfix:
 
   source: patterns "CONFIG_+" "fix"
 
-  fix-in: code
+  fix-in: code, mapping
 
 trace: !!trace |
     . call networking/httpd.c:1412:handleIncoming()
