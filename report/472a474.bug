@@ -1,5 +1,5 @@
 
-type: Crash (kernel panic)
+type: SysfsApiViolation
 
 descr:
 
