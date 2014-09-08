@@ -13,7 +13,7 @@ bugfix:
 
   repo: git://git.busybox.net/busybox
 
-  hash: 1f96c979844ae6ecdd5ce009f961de9205890910
+  hash: 0301ffab3d9e6e43bdc3dc29cff4eb36097967c9
 
   source: patterns "ENABLE_.+" "unused"
 
@@ -22,9 +22,9 @@ bugfix:
 trace: !!trace |
     . call /ext2fs/ind_block.c:62:ext2fs_open()
     .. call /ext2fs/ind_block.c:81:ext2fs_open2()
-    .. 92: struct ext2_group_desc *gdp;
-    .. [EXT2FS_ENABLE_SWAPFS] 279: gdp = dest;
+    ... 92: struct ext2_group_desc *gdp;
+    ... [EXT2FS_ENABLE_SWAPFS] 279: gdp = dest;
 
-loc: e2fsprogs/ext2fs/
+loc: e2fsprogs/
 
 links: 
