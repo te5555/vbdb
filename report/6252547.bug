@@ -21,7 +21,7 @@ bugfix:
 
   fix-in: model, mapping
 
-C-features: DynamicDispatching
+C-features: FunctionPointers
 
 loc: include/linux/
 
