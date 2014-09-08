@@ -1,5 +1,5 @@
 
-type: [new] SemanticError
+type: MemoryLeak
 
 descr:
 
@@ -10,7 +10,7 @@ descr:
     FEATURE_LS_SORTFILES is enabled, then the array is sorted. This way, array[0] 
     is no longer the head, but somewhere in the middle of the linked list.
     
-keywords: array, pointers, sort
+keywords:
 
 config: FEATURE_LS_SORTFILES && FEATURE_LS_RECURSIVE
 
