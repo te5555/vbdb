@@ -18,7 +18,7 @@ DeadCode:
 DoubleLock:
 
     text: "double acquiring lock"
-    class: PolicyViolation
+    class: ApiViolation
     cwe: 764
 
 FatalAssertionViolation:
@@ -61,6 +61,11 @@ NullDereference:
     text: "null pointer dereference"
     class: MemoryError
     cwe: 476
+
+SysfsApiViolation:
+
+   text: "SysFS API violation"
+   class: ApiViolation
 
 UndeclaredIdentifier:
 
@@ -110,7 +115,7 @@ WeakAssertionViolation:
 WriteOnReadOnly:
 
     text: "attempt to write on read-only resource"
-    class: PolicyViolation
+    class: MemoryError
 
 WrongFunArgNum:
 
