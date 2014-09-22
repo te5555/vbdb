@@ -18,12 +18,12 @@ static inline void spin_unlock_irq()
 
 static inline void spin_lock_bh()
 {
-  local_bh_enable();
+  local_bh_disable();
 }
 
 static inline void spin_unlock_bh()
 {
-  local_bh_disable();
+  local_bh_enable();
 }
 
 static inline void kunmap_skb_frag()
