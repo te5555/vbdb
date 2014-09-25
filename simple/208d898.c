@@ -4,6 +4,7 @@
 #define local_irq_enable()
 #define local_irq_disable()
 #define local_bh_enable()
+#define local_bh_disable()
 
 static inline void spin_lock_irq()
 {
@@ -13,6 +14,16 @@ static inline void spin_lock_irq()
 static inline void spin_unlock_irq()
 {
   local_irq_enable();
+}
+
+static inline void spin_lock_bh()
+{
+  local_bh_disable();
+}
+
+static inline void spin_unlock_bh()
+{
+  local_bh_enable();
 }
 
 static inline void kunmap_skb_frag()
