@@ -13,6 +13,8 @@ keywords:
 
 config: FEATURE_CLEAN_UP
 
+C-features: Structs
+
 bugfix:
 
   repo: git://git.busybox.net/busybox

@@ -12,6 +12,8 @@ keywords:
 
 config: FEATURE_MDEV_CONF && FEATURE_MDEV_RENAME && !FEATURE_MDEV_RENAME_REGEXP
 
+C-features: PointerArithmetic
+
 bugfix:
 
   repo: git://git.busybox.net/busybox

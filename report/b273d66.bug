@@ -10,6 +10,8 @@ keywords:
 
 config: BB_FEATURE_LS_FILETYPES && !BB_FEATURE_LS_USERNAME
 
+C-features: Structs
+
 bugfix:
 
   repo: git://git.busybox.net/busybox

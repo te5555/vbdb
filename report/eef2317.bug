@@ -10,6 +10,8 @@ keywords: segfaults, uninitialized, pointer
 
 config: FEATURE_CLEAN_UP
 
+C-features: PointerArithmetic
+
 bugfix:
 
   repo: git://git.busybox.net/busybox

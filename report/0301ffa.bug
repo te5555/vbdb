@@ -9,6 +9,8 @@ keywords:
 
 config: !EXT2FS_ENABLE_SWAPFS
 
+C-features: Structs
+
 bugfix:
 
   repo: git://git.busybox.net/busybox
@@ -20,8 +22,8 @@ bugfix:
   fix-in: mapping
 
 trace: !!trace |
-    . call /ext2fs/ind_block.c:62:ext2fs_open()
-    .. call /ext2fs/ind_block.c:81:ext2fs_open2()
+    . call /ext2fs/openfs.c:62:ext2fs_open()
+    .. call /ext2fs/openfs.c:81:ext2fs_open2()
     ... 92: struct ext2_group_desc *gdp;
     ... [EXT2FS_ENABLE_SWAPFS] 279: gdp = dest;
 

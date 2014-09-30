@@ -14,6 +14,8 @@ keywords:
 
 config: FEATURE_LS_SORTFILES && FEATURE_LS_RECURSIVE
 
+C-features: Structs
+
 bugfix:
 
   repo: git://git.busybox.net/busybox

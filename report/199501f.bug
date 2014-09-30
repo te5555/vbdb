@@ -9,6 +9,8 @@ descr:
 
 config: !FEATURE_MODPROBE_MULTIPLE_OPTIONS
 
+C-features: Structs
+
 bugfix:
 
   repo: git://git.busybox.net/busybox
