@@ -1,9 +1,9 @@
 
-type: UninitializedVariable
+type: UndeclaredIdentifier
 
 descr:
 
-    The integer variable k_crcs is uninitialized when BusyBox is 
+    The integer variable k_crcs is undeclared when BusyBox is 
     compiled with !FEATURE_INSMOD_VERSION_CHECKING
 
 keywords: compile, error
