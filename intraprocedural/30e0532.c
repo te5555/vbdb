@@ -10,7 +10,7 @@ int main(int argc, char** argv) {
 //  error = security_old_inode_init_security(length);
 #ifdef CONFIG_SECURITY
   if (rand() % 2) {
-    *len = 0;
+    length = 0;
     error = 0;
   }
   else
@@ -20,11 +20,11 @@ int main(int argc, char** argv) {
 #endif
 
   if (error) {
-    *length = 0;
+    length = 0;
     retval = error;
   }
 
-  if (*length) { // ERROR
+  if (length) { // ERROR
     // do something
   }
 
