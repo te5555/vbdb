@@ -23,27 +23,39 @@ loc: drivers/tty/
 
 trace: !!trace |
 
-    // setup
+    . // setup
     . call drivers/tty/pty.c:807:pty_init()
-    .. [UNIX98_PTYS] call drivers/tty/pty.c:739:unix98_pty_init()
+    .. call drivers/tty/pty.c:739:unix98_pty_init()
     .. 785: tty_set_operations(pts_driver, &pty_unix98_ops);
 
     . call drivers/tty/pty.c:669:ptmx_open()
-    . 709: slave_inode = devpts_pty_new(inode,
+    . 671: struct tty_struct *tty;
+    . // 694: tty = tty_init_dev(ptm_driver, index);
+    . // will not set tty->link->driver_data
+    . 707: tty_add_file(tty, filp);
+    . // now filp->private_data->tty points to tty
+    . 709: slave_inode = devpts_pty_new(inode, ..., tty->link);
+    . // now inode->i_private points to tty->link
     . 712: if (IS_ERR(slave_inode)) {
     . 714: goto err_release;
-    // tty->link->driver_data is not set, remains undefined
+    . // tty->link->driver_data is not set, remains undefined
     . 727: tty_release(inode, filp);
     .. call drivers/tty/tty_io.c:1625:tty_release()
+    .. 1627: struct tty_struct *tty = file_tty(filp);
+    .. // tty_release.tty points to ptmx_open.tty
     .. 1658: tty->ops->close(tty, filp);
     ... dyn-call drivers/tty/pty.c:35:pty_close()
-    ... [UNIX98_PTYS] 58: devpts_pty_kill(tty->link->driver_data);
+    ... 58: devpts_pty_kill(tty->link->driver_data);
     .... call fs/devpts/inode.c:629:devpts_pty_kill()
+    .... // inode points to ptmx_open.tty->link->driver_data
     .... 631: struct super_block *sb = pts_sb_from_inode(inode);
     ..... call fs/devpts/inode.c:137:pts_sb_from_inode()
-    ..... ERROR [DEVPTS_MULTIPLE_INSTANCES] 140: if (inode->i_sb->s_magic == DEVPTS_SUPER_MAGIC)
-    // inode is an alias for tty->link->driver_data, whose value is is undefined
+    ..... ERROR 140: if (inode->i_sb->s_magic == DEVPTS_SUPER_MAGIC)
+    ..... // tty->link->driver_data, holding an undefined value, is dereferenced
 
 links: !!md |
     * [UNIX98 PTYS](http://kernel.xc.net/html/linux-2.6.0-test4/s390/UNIX98_PTYS)
     * [Linux Character Drivers](http://www.linuxforu.com/2011/02/linux-character-drivers/)
+
+credits:
+    - Iago Abal <mail@iagoabal.eu> created the report and simplified bug.
