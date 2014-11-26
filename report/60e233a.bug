@@ -38,7 +38,7 @@ trace: !!trace |
     .. 294: retval = dev->type->uevent(dev, env);  
     ... dyn-call drivers/input/input.c:1485:input_dev_uevent()
     ... 1519: INPUT_ADD_HOTPLUG_MODALIAS_VAR(dev);
-    .... call 1446:input_add_uevent_modalias_var()
+    .... call drivers/input/input.c:1446:input_add_uevent_modalias_var()
     .... 1451: if (add_uevent_var(env, "MODALIAS="))
     .... ERROR 1454: len = input_print_modalias(&env->buf[env->buflen - 1],
 

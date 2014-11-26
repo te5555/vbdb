@@ -25,8 +25,8 @@ bugfix:
 loc: fs/jffs2/
 
 trace: !!trace |
-    // setup
-    // at fs/jffs2/super.c:234 jffs2_get_sb() is set as a method to read a super-block
+    . // SETUP
+    . // at fs/jffs2/super.c:234 jffs2_get_sb() is set as a method to read a super-block
     . call fs/jffs2/super.c:183:jffs2_get_sb()
     .. call drivers/mtd/mtdsuper.c:125:get_sb_mtd()
     ... call drivers/mtd/mtdsuper.c:53:get_sb_mtd_aux()
@@ -37,13 +37,14 @@ trace: !!trace |
     ...... call fs/jffs2/fs.c:668:jffs2_flash_setup()
     ...... 687: ret = jffs2_nor_wbuf_flash_setup(c);
     ....... call fs/jffs2/wbuf.c:1257:jffs2_nor_wbuf_flash_setup()
-    // c->wbuf_verify is left uninitialized for NOR flash
+    ....... // c->wbuf_verify is left uninitialized for NOR flash
 
-    // later...
+    . // later...
     . call fs/jffs2/wbuf.c:930:jffs2_flash_write()
     .. call fs/jffs2/wbuf.c:782:jffs2_flash_writev()
     ... call fs/jffs2/wbuf.c:570:__jffs2_flush_wbuf()
-    .... [JFFS2_FS_WBUF_VERIFY] call fs/jffs2/wbuf.c:224:jffs2_verify_write()
+    .... call fs/jffs2/wbuf.c:224:jffs2_verify_write()
+    .... // this call only happens when JFFS2_FS_WBUF_VERIFY is enabled
     .... ERROR 231: ret = c->mtd->read(c->mtd, ofs, c->wbuf_pagesize, &retlen, c->wbuf_verify);
 
 links: !!md |

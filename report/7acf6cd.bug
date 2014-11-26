@@ -57,5 +57,5 @@ links: !!md |
     * [UNIX98 PTYS](http://kernel.xc.net/html/linux-2.6.0-test4/s390/UNIX98_PTYS)
     * [Linux Character Drivers](http://www.linuxforu.com/2011/02/linux-character-drivers/)
 
-credits:
+credits: 
     - Iago Abal <mail@iagoabal.eu> created the report and simplified bug.
