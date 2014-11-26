@@ -9,7 +9,7 @@ descr:
   does not free the memory allocated for `x' but just set this pointer
   to NULL.
 
-config: "NUMA"
+config: "NUMA && (SMP || DEBUG_SPINLOCK || DEBUG_LOCK_ALLOC)"
 
 bugfix:
 
