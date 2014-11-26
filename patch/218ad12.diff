@@ -9,6 +9,6 @@ diff --git a/simple/218ad12.c b/simple/218ad12.c
 -    free(x);
  #endif
 +      free(x);
-     x = NULL; // ERROR
+     x = NULL; // (4) ERROR
    }
  }
