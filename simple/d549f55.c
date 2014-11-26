@@ -11,7 +11,7 @@ void* vlan_dev_real_dev()
 #else
 void* vlan_dev_real_dev()
 {
-	assert(false); // ERROR
+	assert(false); // (3) ERROR
 	return NULL;
 }
 #endif
@@ -19,7 +19,7 @@ void* vlan_dev_real_dev()
 #if defined(CONFIG_IPV6) || defined(CONFIG_VLAN_8021Q)
 static int ocrdma_inet6addr_event()
 {
-	vlan_dev_real_dev();
+	vlan_dev_real_dev(); // (2)
 	
 	return 0;
 }
@@ -28,7 +28,7 @@ static int ocrdma_inet6addr_event()
 int main(int argc, char** argv)
 {
 #if defined(CONFIG_IPV6) || defined(CONFIG_VLAN_8021Q)
-  ocrdma_inet6addr_event();
+  ocrdma_inet6addr_event(); // (1)
 #endif
   return 0;
 }
