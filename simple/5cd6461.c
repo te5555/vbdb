@@ -6,11 +6,6 @@
 #define HTTP_NOT_IMPLEMENTED   501 /* used for unrecognized requests */
 #define HTTP_FORBIDDEN         403
 
-#ifdef CONFIG_LFS
-#define cont_l_fmt "%lld"
-#else
-#define cont_l_fmt "%ld"
-#endif
 
 #ifdef CONFIG_FEATURE_HTTPD_CGI
 static const char request_GET[] = "GET";
