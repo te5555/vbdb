@@ -3,11 +3,11 @@ type: BehaviorViolation (CWE-440)
 
 descr:
 
-    httpd: don't send error messages with gzip encoding
+    "httpd: don't send error messages with gzip encoding
 
     If CONFIG_FEATURE_HTTPD_GZIP is enabled and request contained
     'Accept-Encoding: gzip', then errors were sent with 'Content-Encoding: gzip'
-    even though they aren't.
+    even though they aren't."
     
 keywords:
 
