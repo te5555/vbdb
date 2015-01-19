@@ -1,5 +1,6 @@
 
 #include <stdio.h>
+#include <unistd.h>
 
 #define SIGTERM     15	/* software termination signal from kill */
 #define SIGUSR1     30	/* user defined signal 1 */
