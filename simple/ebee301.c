@@ -22,6 +22,8 @@ void copyFile()
 
 int main(int argc, char **argv)
 {
+#if defined (BB_CP_MV)
   copyFile();
+#endif
   return 0;
 }
