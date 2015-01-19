@@ -18,3 +18,8 @@ bugfix:
   fix-in: mapping
 
 loc: arch/blackfin/
+
+trace: !!trace |
+
+    . arch/blackfin/mach-common/pm.c:144:	int wakeup, ret;
+

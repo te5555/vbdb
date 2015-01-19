@@ -1,6 +1,6 @@
 int bfin_pm_suspend_mem_enter(void)
 {
-  int wakeup;
+  int wakeup; // ERROR
 
 #ifndef CONFIG_BF60x
   wakeup = 0;
