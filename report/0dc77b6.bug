@@ -29,7 +29,8 @@ trace: !!trace |
     . call drivers/extcon/extcon-class.c:814:extcon_class_init()
     . 816: create_extcon_class();
     .. call drivers/extcon/extcon-class.c:530:create_extcon_class()
-    .. [ANDROID] 539: switch_class = class_compat_register("switch");
+    .. // if ANDROID is enabled
+    .. 539: switch_class = class_compat_register("switch");
     ... call drivers/base/class.c:519:class_compat_register()
     ... 526: cls->kobj = kobject_create_and_add(name, &class_kset->kobj);
     .... call lib/kobject.c:645:kobject_create_and_add()
@@ -52,7 +53,7 @@ trace: !!trace |
     .... 659: kobj = NULL;
     .... 661: return kobj;
     ... 529: return NULL;
-    .. ERROR [ANDROID] 541: return -ENOMEM;
+    .. ERROR 541: return -ENOMEM;
 
 loc: drivers/extcon/
 

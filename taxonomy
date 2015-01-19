@@ -45,6 +45,11 @@ MemoryLeak:
     class: MemoryError
     cwe: 401
 
+MultipleDefinitions:
+
+    text: "function is defined multiple times"
+    class: BuildError
+
 NotEnoughMemory:
 
     text: "cannot allocate memory because there is not enough available"

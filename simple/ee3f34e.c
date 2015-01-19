@@ -34,11 +34,11 @@ void sctp_v6_get_dst()
   int *dst = NULL;
   dst = ip6_dst_lookup_flow();
   if (!IS_ERR(dst)) {
-    dst = NULL;
+    dst = NULL; // (2)
   }
   if (!IS_ERR(dst)) {
-    char *rt =(char *) dst;
-    SCTP_DEBUG_PRINTK(rt); // ERROR
+    char *rt =(char *) dst; // (3)
+    SCTP_DEBUG_PRINTK(rt); // (4) ERROR
   }
 }
 #endif
@@ -46,7 +46,7 @@ void sctp_v6_get_dst()
 int main()
 {
 #if defined(CONFIG_IP_SCTP) && defined(CONFIG_IPV6)
-  sctp_v6_get_dst();
+  sctp_v6_get_dst(); // (1)
 #endif
   return 0;
 }

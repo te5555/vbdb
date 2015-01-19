@@ -15,6 +15,6 @@ bugfix:
 
   source: patterns "fix" "unused variable" "+#ifndef"
 
-  fix-in: code
+  fix-in: mapping
 
 loc: arch/blackfin/

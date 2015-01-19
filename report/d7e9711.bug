@@ -23,5 +23,7 @@ trace: !!trace |
     . call fs/quota/dquot.c:894:add_dquot_ref()
     . 903: spin_lock(&inode->i_lock);
     . 911: if (unlikely(inode_get_rsv_space(inode) > 0))
-    . 1517: inode_get_rsv_space()
-    . ERROR 1523: spin_lock(&inode->i_lock);
+    .. call fs/quota/dquot.c:1517: inode_get_rsv_space()
+    .. ERROR 1523: spin_lock(&inode->i_lock);
+
+credits: Iago Abal <mail@iagoabal.eu>

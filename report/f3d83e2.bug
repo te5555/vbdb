@@ -5,9 +5,9 @@ descr:
 
     Insufficient buffer length leads to buffer overflow
 
-    The char[4] `method' does not have enough space for the 2 extra chars
-    required by strncat(method, ..., 2), since there must also be room for
-    the final '\0'. The rule is that strncat(dest, src, n) requires
+    The char[4] `method' variable does not have enough space for the 2 extra 
+    chars required by strncat(method, ..., 2), since there must also be room 
+    for the final '\0'. The rule is that strncat(dest, src, n) requires
     sizeof(dest) >= strlen(dest) + n + 1; and in this case 4 >= 2 + 2 + 1
     does not hold.
 

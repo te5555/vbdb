@@ -14,7 +14,7 @@ static inline int inet_ehash_locks_alloc()
       x = malloc(size);
     else
 #endif
-    x =	malloc(size);
+    x =	malloc(size); // (2)
     if (!x)
       return ENOMEM;
   return 0;
@@ -30,14 +30,14 @@ static inline void inet_ehash_locks_free()
 #else
     free(x);
 #endif
-    x = NULL; // ERROR
+    x = NULL; // (4) ERROR
   }
 }
 
 int main(int argc, char** argv)
 {
-  inet_ehash_locks_alloc();
-  inet_ehash_locks_free();
+  inet_ehash_locks_alloc(); // (1)
+  inet_ehash_locks_free(); // (3)
   return 0;
 }
 

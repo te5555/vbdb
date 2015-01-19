@@ -22,14 +22,14 @@ int reiserfs_security_init(int *length)
 {
   int error;
 
-  error = security_old_inode_init_security(length);
+  error = security_old_inode_init_security(length); // (4) length is never written if !SECURITY
 
-  if (error) {
+  if (error) { // (5) guaranteed false if !SECURITY
     *length = 0;
     return error;
   }
 
-  if (*length) { // ERROR
+  if (*length) { // (6) ERROR
     // do something
   }
 
@@ -39,9 +39,9 @@ int reiserfs_security_init(int *length)
 static int reiserfs_create()
 {
   int retval;
-  int length;
+  int length; // (2)
 
-  retval = reiserfs_security_init(&length);
+  retval = reiserfs_security_init(&length); // (3) length not initialized
   if (retval < 0) {
     return retval;
   }
@@ -50,7 +50,7 @@ static int reiserfs_create()
 }
 
 int main(int argc, char** argv) {
-  reiserfs_create();
+  reiserfs_create(); // (1)
   return 0;
 }
 
