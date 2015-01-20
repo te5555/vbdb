@@ -1,5 +1,5 @@
 
-type: UndefinedSymbol
+type: UndeclaredIdentifier
 
 descr:
 
@@ -22,3 +22,12 @@ bugfix:
   fix-in: model
 
 loc: sound/
+
+trace: !!trace|
+
+    . sound/soc/codecs/da7210.c:462: codec->hw_write		= (hw_write_t)i2c_master_send;
+
+links: !!md|
+
+    * [Reported build result](http://kisskb.ellerman.id.au/kisskb/buildresult/2709408/)
+
