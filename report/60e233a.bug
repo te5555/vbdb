@@ -18,15 +18,15 @@ config: "!HOTPLUG"
 
 C-features:
 
-    - FollowFunctionPointers
-    - PointerArithmetic
-    - Structs
-    - FunctionPointerTables
-    - PointerToStructFields
-    - StructToStructCast
-    - FieldPointerToStructPointer
-    - ArgByReference
-    - HiddenMacroArgument
+    FollowFunctionPointers;
+    PointerArithmetic;
+    Structs;
+    FunctionPointerTables;
+    PointerToStructFields;
+    StructToStructCast;
+    FieldPointerToStructPointer;
+    ArgByReference;
+    HiddenMacroArgument
 
 bugfix:
 
