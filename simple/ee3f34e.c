@@ -15,6 +15,11 @@ bool IS_ERR(const void *ptr)
   return (ptr == (void *)-1);
 }
 
+bool IS_ERR_OR_NULL(const void *ptr)
+{
+  return !ptr || IS_ERR(ptr);
+}
+
 #if SCTP_DEBUG
 #define SCTP_DEBUG_PRINTK(ptr) ((*ptr)++)
 #else
