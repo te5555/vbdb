@@ -1,7 +1,7 @@
 diff --git a/simple/ee3f34e.c b/simple/ee3f34e.c
 --- a/simple/ee3f34e.c
 +++ b/simple/ee3f34e.c
-@@ -36,7 +36,7 @@
+@@ -41,7 +41,7 @@
    if (!IS_ERR(dst)) {
      dst = NULL;
    }
