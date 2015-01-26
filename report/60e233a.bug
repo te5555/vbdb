@@ -16,7 +16,17 @@ descr:
 
 config: "!HOTPLUG"
 
-C-features: FunctionPointers, PointerArithmetic, Structs
+C-features:
+
+    FollowFunctionPointers;
+    PointerArithmetic;
+    Structs;
+    FunctionPointerTables;
+    PointerToStructFields;
+    StructToStructCast;
+    FieldPointerToStructPointer;
+    ArgByReference;
+    HiddenMacroArgument
 
 bugfix:
 
@@ -35,12 +45,15 @@ trace: !!trace |
     . 336: env = kzalloc(sizeof(struct kobj_uevent_env), GFP_KERNEL);
     . 341: retval = kset->uevent_ops->uevent(kset, &dev->kobj, env);
     .. dyn-call drivers/base/core.c:243:dev_uevent()
+    .. 246: struct device *dev = kobj_to_dev(kobj);
     .. 294: retval = dev->type->uevent(dev, env);  
     ... dyn-call drivers/input/input.c:1485:input_dev_uevent()
     ... 1519: INPUT_ADD_HOTPLUG_MODALIAS_VAR(dev);
     .... call drivers/input/input.c:1446:input_add_uevent_modalias_var()
     .... 1451: if (add_uevent_var(env, "MODALIAS="))
+    ...... call include/linux/kobject.h:225:add_uevent_var()
+    ...... 227: return 0;
     .... ERROR 1454: len = input_print_modalias(&env->buf[env->buflen - 1],
 
-links: !!md |
+links: !!links |
   * [Kobjects](http://www.mjmwired.net/kernel/Documentation/kobject.txt)

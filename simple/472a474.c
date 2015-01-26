@@ -20,29 +20,29 @@ void enable_IR_x2apic(void)
 
 int APIC_init_uniprocessor(void)
 {
-  enable_IR_x2apic();
+  enable_IR_x2apic(); // (6) ERROR: enable_IR_x2apic() is not idempotent
 }
 
 #ifdef CONFIG_SMP
 static int smp_sanity_check()
 {
   if (!smp_found_config)
-    APIC_init_uniprocessor();
+    APIC_init_uniprocessor(); // (5)
   return 0;
 }
 
 void native_smp_prepare_cpus()
 {
-  enable_IR_x2apic();
-  smp_sanity_check();
+  enable_IR_x2apic(); // (3) first call
+  smp_sanity_check(); // (4)
 }
 #endif
 
 int main(int argc, char** argv)
 {
 #ifdef CONFIG_SMP
-  smp_found_config = false;
-  native_smp_prepare_cpus();
+  smp_found_config = false; // (1)
+  native_smp_prepare_cpus(); // (2)
 #endif
   return 0;
 }

@@ -14,7 +14,7 @@ static int i2c_master_send = 0;
 #ifdef CONFIG_SND_SOC_DA7210
 static int da7210_init()
 {
-  int codec_hw_write = i2c_master_send;
+  int codec_hw_write = i2c_master_send; // ERROR
   return 0;
 }
 #endif
@@ -22,7 +22,7 @@ static int da7210_init()
 #ifdef CONFIG_SND_SOC_AK4642
 static int ak4642_init()
 {
-  int codec_hw_write = i2c_master_send;
+  int codec_hw_write = i2c_master_send; // ERROR
   return 0;
 }
 #endif

@@ -16,7 +16,7 @@ int add_uevent_var()
 }
 #else
 int add_uevent_var()
-{ return 0; }
+{ return 0; } // (2)
 #endif
 
 int input_add_uevent_modalias_var()
@@ -24,12 +24,12 @@ int input_add_uevent_modalias_var()
   if (add_uevent_var())
     return -ENOMEM;
 
-  buf[buflen - 1] = 'x';
+  buf[buflen - 1] = 'x'; // ERROR: buflen == 0, so buf[-1] is written.
   return 0;
 }
 
 int main(int argc, char** argv)
 {
-  input_add_uevent_modalias_var();
+  input_add_uevent_modalias_var(); // (1)
   return 0;
 }
