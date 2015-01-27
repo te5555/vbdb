@@ -17,7 +17,9 @@ static void delete_eth_table(ethtable_t *ch)
   free(ch);
 };
 #else
-void delete_eth_table(ethtable_t *ch);
+void delete_eth_table(ethtable_t *ch)
+{
+}
 #endif
 
 static void prepend_new_eth_table(ethtable_t **clist, char *ifname)
