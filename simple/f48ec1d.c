@@ -7,7 +7,7 @@
 static inline long cfq_scale_slice()
 {
   long d = 1;
-  d = d * CFQ_WEIGHT_DEFAULT;
+  d = d * CFQ_WEIGHT_DEFAULT; // ERROR
   return d;
 }
 #endif
