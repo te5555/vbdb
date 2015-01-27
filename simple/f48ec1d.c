@@ -4,7 +4,7 @@
 #endif
 
 #ifdef CONFIG_IOSCHED_CFQ
-static inline long cfq_scale_slice()
+static long cfq_scale_slice()
 {
   long d = 1;
   d = d * CFQ_WEIGHT_DEFAULT; // ERROR

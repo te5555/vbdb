@@ -8,4 +8,4 @@ diff --git a/simple/f48ec1d.c b/simple/f48ec1d.c
 -#endif
  
  #ifdef CONFIG_IOSCHED_CFQ
- static inline long cfq_scale_slice()
+ static long cfq_scale_slice()
