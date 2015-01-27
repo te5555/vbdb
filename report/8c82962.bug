@@ -18,7 +18,11 @@ descr:
 
 config: "PROC_PAGE_MONITOR"
 
-C-features: FunctionPointers
+C-features:
+
+    ArgByReference;
+    FollowFunctionPointers;
+    PointerArithmetic
 
 bugfix:
 
