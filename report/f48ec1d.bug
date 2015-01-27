@@ -5,7 +5,11 @@ descr:
 
     Undefined reference to macro when !BLK_CGROUP
     
-    Note that block/cfq-iosched.c includes blk-cgroup.h.
+    Macro CFQ_WEIGHT_DEFAULT is conditionally defined in blk-cgroup.h, only
+    when BLK_CGROUP is enabled. This macro is referenced in block/cfq-iosched.c
+    (which #include blk-cgroup.h) in a context where the presence of BLK_CGROUP
+    is not guaranteed. Thus, if BLK_CGROUP is disabled, the compiler cannot
+    find any definition for CFQ_WEIGHT_DEFAULT.
 
 config: "IOSCHED_CFQ && !BLK_CGROUP"
 
@@ -20,3 +24,8 @@ bugfix:
   fix-in: mapping
 
 loc: block/
+
+trace: !!trace |
+
+    . block/cfq-iosched.c:841: d = d * CFQ_WEIGHT_DEFAULT;
+
