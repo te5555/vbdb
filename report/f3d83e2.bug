@@ -11,10 +11,17 @@ descr:
     sizeof(dest) >= strlen(dest) + n + 1; and in this case 4 >= 2 + 2 + 1
     does not hold.
 
-    Note that this bug is *not* revealed by just enabling
-    STACKPROTECTOR.
+    Note that this bug is *not* revealed by just enabling STACKPROTECTOR,
+    as it is stated in the commit message.
 
 config: "X86 && ACPI_WMI"
+
+C-features:
+
+    FollowFunctionPointers,
+    FunctionPointerTables,
+    PointerArithmetic,
+    ArgByReference
 
 bugfix:
 
