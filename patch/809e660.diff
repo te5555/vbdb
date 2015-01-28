@@ -6,7 +6,7 @@ diff --git a/simple/809e660.c b/simple/809e660.c
  }
  
 +#ifndef CONFIG_ARM_LPAE
- static int do_sect_fault()
+ static int do_sect_fault() // ERROR: dead code
  {
    return 0;
  }

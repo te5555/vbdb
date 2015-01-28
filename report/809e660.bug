@@ -23,3 +23,8 @@ bugfix:
   fix-in: mapping
 
 loc: arch/arm/
+
+trace: !!trace |
+
+    . ERROR arch/arm/mm/fault.c:494:do_sect_fault()
+

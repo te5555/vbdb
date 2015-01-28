@@ -4,7 +4,7 @@ static int do_page_fault()
   return 0;
 }
 
-static int do_sect_fault()
+static int do_sect_fault() // ERROR: dead code
 {
   return 0;
 }
