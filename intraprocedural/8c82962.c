@@ -10,6 +10,7 @@
 
 long *pm_buffer;
 unsigned long pm_pos, pm_len;
+#endif
 
 int main(int argc, char** argv) {
 #ifdef CONFIG_PROC_PAGE_MONITOR
@@ -28,7 +29,8 @@ int main(int argc, char** argv) {
     pm_buffer[pm_pos++] = 0;
     if (pm_pos >= pm_len)
       err = PM_END_OF_BUFFER;
-    err = 0;
+    if (err)
+      return err;
   }
 #endif
   return 0;
