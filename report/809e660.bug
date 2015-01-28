@@ -3,10 +3,12 @@ type: DeadCode
 
 descr:
     
-    do_sect_fault defined but not used if ARM_LPAE is enabled
+    Function do_sect_fault defined but not used if ARM_LPAE is enabled
 
-    Apparently, at some point do_page_fault replaced do_sect_fault
-    in ARM_LPAE configurations.
+    Apparently, at some point do_page_fault replaced do_sect_fault in
+    ARM_LPAE configurations, but do_page_fault remained defined. Thus,
+    if ARM_LPAE is enabled, do_page_fault is defined but never used.
+
 
 config: "ARM_LPAE"
 
