@@ -17,14 +17,14 @@ int pfn_to_nid(unsigned long pfn)
 
   assert(pfn < PFNNID_MAP_MAX);
   r = pfnnid_map[pfn];
-  assert(r != 0xff); // ERROR
+  assert(r != 0xff); // (6) ERROR: all positions set to 0xff by (2)
 
   return (int)r;
 }
 
 int pfn_valid(int pfn)
 {
-	int nid = pfn_to_nid(pfn);
+	int nid = pfn_to_nid(pfn); // (5)
 
 	return (nid >= 0);
 }
@@ -40,7 +40,7 @@ int kpageflags_read()
   unsigned int pfn = 0;
 
   for (;pfn<max_pfn;pfn++) {
-    if (pfn_valid(pfn))
+    if (pfn_valid(pfn)) // (4)
       ;
   }
 
@@ -51,15 +51,15 @@ int kpageflags_read()
 void setup_bootmem(void)
 {
 #ifdef CONFIG_DISCONTIGMEM
-  memset(pfnnid_map, 0xff, sizeof(pfnnid_map));
+  memset(pfnnid_map, 0xff, sizeof(pfnnid_map)); // (2) pfnnid_map[*] = 0xff
 #endif
 }
 
 int main()
 {
-  setup_bootmem();
+  setup_bootmem(); // (1)
 #ifdef CONFIG_PROC_PAGE_MONITOR
-  kpageflags_read();
+  kpageflags_read(); // (3)
 #endif
   return 0;
 }
