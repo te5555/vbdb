@@ -18,7 +18,11 @@ descr:
 
 config: "PROC_PAGE_MONITOR"
 
-C-features: FunctionPointers
+C-features:
+
+    ArgByReference;
+    FollowFunctionPointers;
+    PointerArithmetic
 
 bugfix:
 
@@ -41,7 +45,7 @@ trace: !!trace |
     // PMD_SIZE is the size of a page table, while 2^PAGE_SHIFT is the size of a page, therefore PMD_SIZE / 2^PAGE_SHIFT is the number of page entries in a page table
     . 1131: pm.buffer = kmalloc(pm.len, GFP_TEMPORARY);
     . 1165: while (count && (start_vaddr < end_vaddr)) {
-    . 1175 ret = walk_page_range(start_vaddr, end, &pagemap_walk);
+    . 1175: ret = walk_page_range(start_vaddr, end, &pagemap_walk);
     .. call mm/pagewalk.c:167:walk_page_range()
     .. 241: err = walk_pud_range(pgd, addr, next, walk);
     ... call mm/pagewalk.c:72:walk_pud_range()

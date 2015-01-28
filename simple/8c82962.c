@@ -13,8 +13,8 @@ unsigned long pm_pos, pm_len;
 
 static int add_to_pagemap()
 {
-	pm_buffer[pm_pos++] = 0;
-	if (pm_pos >= pm_len)
+	pm_buffer[pm_pos++] = 0; // (5,8) ERROR
+	if (pm_pos >= pm_len) // (6) comparing array positions against bytes !!!
 		return PM_END_OF_BUFFER;
 	return 0;
 }
@@ -24,7 +24,7 @@ static int pagemap_pte_range()
 	int err = 0;
 
 	while (1) {
-		err = add_to_pagemap();
+		err = add_to_pagemap(); // (4,7)
 		if (err)
 			return err;
 	}
@@ -34,7 +34,7 @@ static int pagemap_pte_range()
 
 int walk_page_range()
 {
-	return pagemap_pte_range();
+	return pagemap_pte_range(); // (3)
 }
 
 static int pagemap_read() {
@@ -45,7 +45,7 @@ static int pagemap_read() {
     return -ENOMEM;
 
   pm_pos = 0;
-  walk_page_range();
+  walk_page_range(); // (2): note that pm_len units are bytes
 
   return 0;
 }
@@ -54,7 +54,7 @@ static int pagemap_read() {
 
 int main(int argc, char** argv) {
 #ifdef CONFIG_PROC_PAGE_MONITOR
-  pagemap_read();
+  pagemap_read(); // (1)
 #endif
   return 0;
 }
