@@ -5,8 +5,8 @@ diff --git a/simple/f3d83e2.c b/simple/f3d83e2.c
  
  void wmi_query_block()
  {
--  char method[4];
-+  char method[5];
+-  char method[4]; // (4) just four bytes long
++  char method[5]; // (4) just four bytes long
  
-   strcpy(method, "WQ");
-   strncat(method, block_object_id, 2); // ERROR
+   strcpy(method, "WQ"); // (5) writes two bytes plus '\0'
+   strncat(method, block_object_id, 2); // (6) ERROR: no space for the final '\0'
