@@ -20,8 +20,8 @@ config: "PROC_PAGE_MONITOR"
 
 C-features:
 
-    ArgByReference;
-    FollowFunctionPointers;
+    ArgByReference,
+    FollowFunctionPointers,
     PointerArithmetic
 
 bugfix:
