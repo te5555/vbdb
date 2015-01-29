@@ -13,7 +13,10 @@ descr:
 
 config: "TCP_MD5SIG && PREEMPT"
 
-C-features: FunctionPointers
+C-features:
+
+    FollowFunctionPointers,
+    ExplicitAliasing
 
 bugfix:
 
