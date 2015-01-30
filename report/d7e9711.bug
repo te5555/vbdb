@@ -5,9 +5,10 @@ descr:
   
     "Double lock when debugging diskquota
 
-    In between a lock-unlock pair, there is conditional call to a
-    third function when QUOTA_DEBUG is enabled, which acquires the
-    very same lock."
+    In between a spin_lock and spin_unlock pair, there is a conditional
+    call to inode_get_rsv_space when QUOTA_DEBUG is enabled, this
+    function acquires the very same lock, thus introducing a double lock.
+    Note that spin locks are not reentrant."
 
 config: "QUOTA_DEBUG"
 
