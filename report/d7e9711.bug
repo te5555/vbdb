@@ -3,7 +3,11 @@ type: DoubleLock
 
 descr:
   
-    Double lock when debugging diskquota
+    "Double lock when debugging diskquota
+
+    In between a lock-unlock pair, there is conditional call to a
+    third function when QUOTA_DEBUG is enabled, which acquires the
+    very same lock."
 
 config: "QUOTA_DEBUG"
 
