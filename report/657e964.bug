@@ -16,7 +16,9 @@ config: "TCP_MD5SIG && PREEMPT"
 C-features:
 
     FollowFunctionPointers,
-    ExplicitAliasing
+    ExplicitAliasing,
+    IntToStructPtrCast,
+    StructToStructCast
 
 bugfix:
 
