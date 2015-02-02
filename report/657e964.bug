@@ -16,7 +16,9 @@ config: "TCP_MD5SIG && PREEMPT"
 C-features:
 
     FollowFunctionPointers,
-    ExplicitAliasing
+    ExplicitAliasing,
+    IntToStructPtrCast,
+    StructToStructCast
 
 bugfix:
 
@@ -31,9 +33,9 @@ bugfix:
 loc: net/ipv4
 
 trace: !!trace |
-    // net/ipv4/tcp_minisocks.c:45 sets a tw_timer to inet_twdr_hangman
+    . // net/ipv4/tcp_minisocks.c:45: sets a tw_timer to inet_twdr_hangman
     . call kernel/timer.c:929:__run_timers()
-    // eventually the timer is executed
+    . // eventually the timer is executed
     . 964: int preempt_count = preempt_count();
     . 987: fn(data);
 
