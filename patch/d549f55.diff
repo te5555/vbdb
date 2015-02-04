@@ -22,7 +22,7 @@ diff --git a/simple/d549f55.c b/simple/d549f55.c
 +#if defined(CONFIG_IPV6)
  static int ocrdma_inet6addr_event()
  {
--	vlan_dev_real_dev();
+-	vlan_dev_real_dev(); // (2)
 +        bool is_vlan = IFF_802_1Q_VLAN;
 +        
 +        if (is_vlan) {
@@ -37,6 +37,6 @@ diff --git a/simple/d549f55.c b/simple/d549f55.c
  {
 -#if defined(CONFIG_IPV6) || defined(CONFIG_VLAN_8021Q)
 +#if defined(CONFIG_IPV6)
-   ocrdma_inet6addr_event();
+   ocrdma_inet6addr_event(); // (1)
  #endif
    return 0;
