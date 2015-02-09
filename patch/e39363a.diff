@@ -1,0 +1,11 @@
+diff --git a/simple/e39363a.c b/simple/e39363a.c
+--- a/simple/e39363a.c
++++ b/simple/e39363a.c
+@@ -16,6 +16,7 @@
+   if (unk())
+     goto put;
+ #else
++  err = -2;
+   goto put;
+ #endif
+ 
