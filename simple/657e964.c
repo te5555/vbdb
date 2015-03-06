@@ -19,6 +19,15 @@ static int preempt_counter = 0;
 #define put_cpu()
 #endif
 
+#ifdef CONFIG_TCP_MD5SIG
+#define free_cpu()
+#endif
+
+static inline void tcp_free_md5sig_pool(void)
+{
+  free_cpu();
+}
+
 static inline void tcp_put_md5sig_pool(void)
 {
   put_cpu();
