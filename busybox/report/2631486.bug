@@ -3,12 +3,14 @@ type: MemoryLeak
 
 descr:
 
+    "Memory leak freeing an array of pointers
+
     There is an array of pointers, the elements of which pointers are all in a 
     linked list. To free the elements, instead of freeing all the elements in the 
     array, array[0..nelements], it frees by iterating the linked list starting at 
     array[0], which it assumes is the head of the list. Unfortunately, if 
     FEATURE_LS_SORTFILES is enabled, then the array is sorted. This way, array[0] 
-    is no longer the head, but somewhere in the middle of the linked list.
+    is no longer the head, but somewhere in the middle of the linked list."
     
 keywords:
 
