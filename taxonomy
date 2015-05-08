@@ -1,3 +1,7 @@
+BehaviorViolation:
+
+    text: "expected behavior violation"
+    cwe: 440
 
 BufferOverflow:
 
