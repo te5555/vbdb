@@ -1,14 +1,12 @@
 
-#include <stdlib.h>
-#define unk() (rand() % 2)
+__attribute__ ((noinline)) int nondet() { return 42; }
 
 int some_int = 1;
 
 void pts_sb_from_inode(int *inode)
 {
 #ifdef CONFIG_DEVPTS_MULTIPLE_INSTANCES
-  if (*inode) // ERROR (7)
-    ;
+  int x = *inode; // ERROR (7)
 #endif
 }
 
@@ -35,7 +33,7 @@ int ptmx_open()
 {
   int *driver_data;
 
-  if (unk()) {
+  if (nondet()) {
     goto err_release; // (2)
   }
 

@@ -1,7 +1,7 @@
 diff --git a/simple/bc8cec0.c b/simple/bc8cec0.c
 --- a/simple/bc8cec0.c
 +++ b/simple/bc8cec0.c
-@@ -14,6 +14,14 @@
+@@ -19,6 +19,14 @@
    if (!wbuf)
      return -ENOMEM;
  

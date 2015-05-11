@@ -1,10 +1,5 @@
 
-#ifdef UNK_TRUE
-#define unk() 1
-#else
-#include <stdlib.h>
-#define unk() (rand() % 2)
-#endif
+__attribute__ ((noinline)) int nondet() { return 42; }
 
 #ifdef CONFIG_NETPOLL
 int netpoll_setup()
@@ -13,22 +8,21 @@ int netpoll_setup()
 
 #ifdef CONFIG_IPV6
   err = -1;
-  if (unk())
+  if (nondet())
     goto put;
 #else
-  goto put;
+  goto put; // (2)
 #endif
 
 put:
-  return err; // ERROR
+  return err; // ERROR (3)
 }
 #endif
 
-int main()
+int main(void)
 {
 #ifdef CONFIG_NETPOLL
-  netpoll_setup();
+  netpoll_setup(); // (1)
 #endif
   return 0;
 }
-

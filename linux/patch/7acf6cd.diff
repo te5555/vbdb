@@ -1,7 +1,7 @@
 diff --git a/simple/7acf6cd.c b/simple/7acf6cd.c
 --- a/simple/7acf6cd.c
 +++ b/simple/7acf6cd.c
-@@ -20,7 +20,8 @@
+@@ -18,7 +18,8 @@
  void pty_close(int *driver_data)
  {
  #ifdef CONFIG_UNIX98_PTYS
@@ -11,14 +11,14 @@ diff --git a/simple/7acf6cd.c b/simple/7acf6cd.c
  #endif
  }
 
-@@ -34,12 +35,12 @@
+@@ -32,12 +33,12 @@
  int ptmx_open()
  {
    int *driver_data;
 +
 +  driver_data = &some_int;
 
-   if (unk()) {
+   if (nondet()) {
      goto err_release; // (2)
    }
 -

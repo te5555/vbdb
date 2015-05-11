@@ -1,10 +1,10 @@
 
-#include <stdlib.h>
+__attribute__ ((noinline)) int nondet() { return 42; }
 
 #ifdef CONFIG_SECURITY
-static inline int security_old_inode_init_security(int *len)
+int security_old_inode_init_security(int *len)
 {
-  if (rand() % 2) {
+  if (nondet()) {
     *len = 0;
     return 0;
   }
@@ -12,7 +12,7 @@ static inline int security_old_inode_init_security(int *len)
     return -1;
 }
 #else
-static inline int security_old_inode_init_security(int *len)
+int security_old_inode_init_security(int *len)
 {
   return 0;
 }
@@ -29,28 +29,27 @@ int reiserfs_security_init(int *length)
     return error;
   }
 
-  if (*length) { // (6) ERROR
-    // do something
-  }
+  int x = *length; // (6) ERROR
 
   return 0;
 }
 
-static int reiserfs_create()
+int reiserfs_create()
 {
   int retval;
   int length; // (2)
 
   retval = reiserfs_security_init(&length); // (3) length not initialized
-  if (retval < 0) {
+  if (retval < 0)
+  {
     return retval;
   }
 
   return 0;
 }
 
-int main(int argc, char** argv) {
+int main(void)
+{
   reiserfs_create(); // (1)
   return 0;
 }
-

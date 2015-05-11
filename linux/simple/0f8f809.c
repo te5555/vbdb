@@ -30,42 +30,42 @@ int kmalloc_caches[KMALLOC_SHIFT_HIGH + 1];
 #ifdef CONFIG_LOCKDEP
 static void init_node_lock_keys()
 {
-	int i;
+  int i;
 
-	for (i = 1; i < PAGE_SHIFT + MAX_ORDER; i++) {
-		int* cache = &kmalloc_caches[i];
+  for (i = 1; i < PAGE_SHIFT + MAX_ORDER; i++)
+	{
+	  int* cache = &kmalloc_caches[i]; // (4) ERROR
 
-		if (!cache)
-			continue;
+	  if (!cache)
+		continue;
 
-		int n = *cache;
+	  int n = *cache;
 	}
 }
 
-static inline void init_lock_keys(void)
+void init_lock_keys(void)
 {
-	init_node_lock_keys();
+  init_node_lock_keys(); // (3)
 }
 #else
-static void init_node_lock_keys()
+init_node_lock_keys()
 {
 }
 
-static inline void init_lock_keys(void)
+void init_lock_keys(void)
 {
 }
 #endif
 
 void kmem_cache_init_late(void)
 {
-  init_lock_keys();
+  init_lock_keys(); // (2)
 }
 
-int main(int argc, char** argv)
+int main(void)
 {
   #ifndef CONFIG_SLOB
-  kmem_cache_init_late();
+  kmem_cache_init_late(); // (1)
   #endif
   return 0;
 }
-

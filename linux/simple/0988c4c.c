@@ -1,41 +1,43 @@
 
 #include <assert.h>
-#include <stdbool.h>
-#include <stdlib.h>
+
+// To avoid constant propagation
+__attribute__ ((noinline)) int nondet() { return 42; }
 
 #ifdef CONFIG_VLAN_8021Q
-static inline bool vlan_hwaccel_do_receive()
+_Bool vlan_hwaccel_do_receive()
 {
   // do something
-  return true;
+  return 1;
 }
 #else
-static inline bool vlan_hwaccel_do_receive()
+_Bool vlan_hwaccel_do_receive()
 {
-  assert(false); // ERROR
-  return false;
+  assert(0); // (4) ERROR
+  return 0;
 }
 #endif
 
-static int __netif_receive_skb()
+int __netif_receive_skb()
 {
-  if (rand() % 2) {
-    vlan_hwaccel_do_receive();
-  }
+  if (nondet())
+	{
+	  vlan_hwaccel_do_receive(); // (3)
+	}
   return 0;
 }
 
 int netif_receive_skb()
 {
 #ifdef CONFIG_RPS
-  return __netif_receive_skb();
+  return __netif_receive_skb(); // (2)
 #else
-	return __netif_receive_skb();
+  return __netif_receive_skb(); // (2)
 #endif
 }
 
-int main(int argc, char** argv)
+int main(void)
 {
-  netif_receive_skb();
+  netif_receive_skb(); // (1)
   return 0;
 }

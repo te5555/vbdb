@@ -1,11 +1,11 @@
 diff --git a/simple/0988c4c.c b/simple/0988c4c.c
 --- a/simple/0988c4c.c
 +++ b/simple/0988c4c.c
-@@ -12,7 +12,6 @@
+@@ -13,7 +13,6 @@
  #else
- static inline bool vlan_hwaccel_do_receive()
+ _Bool vlan_hwaccel_do_receive()
  {
--  assert(false); // ERROR
-   return false;
+-  assert(0); // (4) ERROR
+   return 0;
  }
  #endif
