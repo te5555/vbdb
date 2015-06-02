@@ -1,13 +1,18 @@
 
-#include <errno.h>
-#include <stdlib.h>
+#define ENOMEM      12  /* Out of memory */
+
+#define NULL (void*)0
+
+extern void *malloc (unsigned long __size) __attribute__ ((__nothrow__ , __leaf__)) __attribute__ ((__malloc__)) ;
+
+extern void free (void *__ptr) __attribute__ ((__nothrow__ , __leaf__));
 
 #define PAGE_SIZE 12
 
 int *x = NULL;
 unsigned int size = PAGE_SIZE+1;
 
-static inline int inet_ehash_locks_alloc()
+int inet_ehash_locks_alloc()
 {
 #ifdef CONFIG_NUMA
     if (size > PAGE_SIZE)
@@ -20,7 +25,7 @@ static inline int inet_ehash_locks_alloc()
   return 0;
 }
 
-static inline void inet_ehash_locks_free()
+void inet_ehash_locks_free()
 {
   if (x) {
 #ifdef CONFIG_NUMA
@@ -34,7 +39,7 @@ static inline void inet_ehash_locks_free()
   }
 }
 
-int main(int argc, char** argv)
+int main(void)
 {
   inet_ehash_locks_alloc(); // (1)
   inet_ehash_locks_free(); // (3)

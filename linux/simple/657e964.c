@@ -1,13 +1,7 @@
 
 #include <assert.h>
-#include <stdbool.h>
 
-#ifdef UNK_TRUE
-#define unk() 1
-#else
-#include <stdlib.h>
-#define unk() (rand() % 2)
-#endif
+__attribute__ ((noinline)) int nondet() { return 42; }
 
 static int preempt_counter = 0;
 
@@ -36,7 +30,7 @@ static inline void tcp_put_md5sig_pool(void)
 void tcp_twsk_destructor()
 {
 #ifdef CONFIG_TCP_MD5SIG
-  if (unk())
+  if (nondet())
     tcp_put_md5sig_pool(); // (8)
 #endif
 }
@@ -72,11 +66,11 @@ static inline void __run_timers()
   int preempt_count = preempt_count();
   inet_twdr_hangman(); // (2)
   if (preempt_count != preempt_count()) {
-    assert(false); // (10) ERROR
+    assert(0); // (10) ERROR
   }
 }
 
-int main(int argc, char** argv)
+int main(void)
 {
   __run_timers(); // (1)
   return 0;

@@ -1,6 +1,7 @@
 
 #include <assert.h>
-#include <stdlib.h>
+
+__attribute__ ((noinline)) int nondet() { return 42; }
 
 #ifdef CONFIG_ARCH_OMAP3
 
@@ -27,7 +28,7 @@ int omap3_core_dpll_m2_set_rate()
 	return 0;
 }
 
-static int _omap2_init_reprogram_sdrc(void)
+int _omap2_init_reprogram_sdrc(void)
 {
 	int v;
 
@@ -37,7 +38,7 @@ static int _omap2_init_reprogram_sdrc(void)
 }
 #endif /* CONFIG_ARCH_OMAP3 */
 
-static inline int omap34xx_sram_init(void)
+int omap34xx_sram_init(void)
 {
 #if defined(CONFIG_ARCH_OMAP3) && defined(CONFIG_PM) // DISABLED
 	omap3_sram_restore_context();
@@ -47,7 +48,7 @@ static inline int omap34xx_sram_init(void)
 
 int omap_sram_init(void)
 {
-	if (rand() % 2)
+	if (nondet())
 		omap34xx_sram_init();
 
 	return 0;
@@ -57,19 +58,19 @@ void omap_sdrc_init()
 {
 	omap_sram_init(); // does nothing in ARCH_OPAM3 && !PM
 
-	if (rand() % 2) { // evaluates to true
+	if (nondet()) { // evaluates to true
 #ifdef CONFIG_ARCH_OMAP3
 		_omap2_init_reprogram_sdrc(); // (3)
 #endif
 	}
 }
 
-static void omap3pandora_init(void)
+void omap3pandora_init(void)
 {
 	omap_sdrc_init(); // (2)
 }
 
-int main(int argc, char** argv)
+int main(void)
 {
 	omap3pandora_init(); // (1)
 	return 0;

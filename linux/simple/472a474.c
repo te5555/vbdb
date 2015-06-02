@@ -1,10 +1,7 @@
 
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
+#define NULL (void*)0
 
-#define panic() \
-  do { fprintf(stderr, "panic!\n"); exit(1); } while(0)
+__attribute__ ((noinline)) int nondet() { return 0; }
 
 #ifdef CONFIG_SMP
 int smp_found_config; /* found an SMP configuration at boot time ? */
@@ -12,10 +9,12 @@ int smp_found_config; /* found an SMP configuration at boot time ? */
 
 void enable_IR_x2apic(void)
 {
-  static int called = 0;
+  static char c;
+  static char *ptr = &c;
 
-  called++;
-  if (called > 1) panic();
+  *ptr = 'a';
+  if (ptr)
+    ptr = NULL;
 }
 
 int APIC_init_uniprocessor(void)
@@ -24,7 +23,7 @@ int APIC_init_uniprocessor(void)
 }
 
 #ifdef CONFIG_SMP
-static int smp_sanity_check()
+int smp_sanity_check()
 {
   if (!smp_found_config)
     APIC_init_uniprocessor(); // (5)
@@ -38,10 +37,10 @@ void native_smp_prepare_cpus()
 }
 #endif
 
-int main(int argc, char** argv)
+int main(void)
 {
 #ifdef CONFIG_SMP
-  smp_found_config = false; // (1)
+  smp_found_config = nondet(); // (1)
   native_smp_prepare_cpus(); // (2)
 #endif
   return 0;

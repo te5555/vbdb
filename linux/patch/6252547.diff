@@ -3,7 +3,7 @@ diff --git a/simple/6252547.c b/simple/6252547.c
 +++ b/simple/6252547.c
 @@ -1,10 +1,6 @@
  
- #include <stdlib.h>
+ #define NULL (void*)0
  
 -#ifdef CONFIG_TWL4030_CORE
 -#define CONFIG_IRQ_DOMAIN
@@ -17,13 +17,13 @@ diff --git a/simple/6252547.c b/simple/6252547.c
  int twl_probe()
  {
 +#ifdef CONFIG_IRQ_DOMAIN
-   int *ops = NULL;
+   int *ops = NULL; // (2)
  
 -#ifdef CONFIG_OF_IRQ
    ops = &irq_domain_simple_ops;
 -#endif
  
-   irq_domain_add(ops);
+   irq_domain_add(ops); // (3)
 +#endif
  }
  #endif

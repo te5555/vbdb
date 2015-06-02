@@ -1,7 +1,7 @@
 diff --git a/simple/218ad12.c b/simple/218ad12.c
 --- a/simple/218ad12.c
 +++ b/simple/218ad12.c
-@@ -27,9 +27,8 @@
+@@ -30,9 +30,8 @@
      if (size > PAGE_SIZE)
        free(x);
      else
