@@ -1,5 +1,7 @@
 
-#include <assert.h>
+extern void __assert_fail (const char *__assertion, const char *__file,
+      unsigned int __line, const char *__function)
+     __attribute__ ((__nothrow__ , __leaf__)) __attribute__ ((__noreturn__));
 
 __attribute__ ((noinline)) int nondet() { return 42; }
 
@@ -9,8 +11,10 @@ static int* _omap3_sram_configure_core_dpll;
 
 int omap3_configure_core_dpll()
 {
-	assert(_omap3_sram_configure_core_dpll); // (6) ERROR
-	return *_omap3_sram_configure_core_dpll;
+	((_omap3_sram_configure_core_dpll)
+	? (void) (0)
+	: __assert_fail ("_omap3_sram_configure_core_dpll", "63878ac.c", 16, __PRETTY_FUNCTION__));
+	return *_omap3_sram_configure_core_dpll; // (6) ERROR
 }
 
 #ifdef CONFIG_PM // DISABLED
