@@ -1,0 +1,38 @@
+
+type: Checksum truncation
+
+descr:
+
+    "Truncate checksum function was problematic when SDSUPPORT is enabled
+    
+    Positioning of string terminator to truncate checksum from the commands
+	(e.g. N510 M23 eiffel~1.gco*57)
+	is off by one, causing the last letter of the actual command to be truncated
+	instead of just the checksum. (e.g. eiffel~1.gc)
+
+	This caused checksummed commands targeting existing files to fail since 
+	the last letter of the filename was truncated.
+
+	Issue 520 on Octoprint though it is a Marlin bug: https://github.com/foosel/OctoPrint/issues/520"
+	Discussion thread: https://groups.google.com/forum/#!topic/octoprint/C7e_HRaflUM
+
+config: "SDSUPPORT"
+
+bugfix:
+
+  repo: https://github.com/MarlinFirmware/Marlin/commit/2d22902d080b08c65ebdf5f8b3f03529ccd58144
+
+  hash: 2d22902d080b08c65ebdf5f8b3f03529ccd58144
+
+  source: patterns "fix" "checksum" "truncation" 
+
+  fix-in: code
+
+loc: Marlin/
+
+trace: !!trace |
+
+    . Send: N510 M23 eiffel~1.gco*57 // this is an M command (M23) to open a file
+	  Recv: echo:Now fresh file: eiffel~1.gc -- the firmware truncated the filename
+ 
+
