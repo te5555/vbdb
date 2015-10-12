@@ -1,0 +1,32 @@
+
+type: BehaviorViolation
+
+descr:
+
+    "Comparing an int with a long yields always false
+    
+	Comparing the integer period_seconds to a unsigned long (returned by millis() function) yields
+	false always, thus the feature is not working properly. 
+	
+	Issue 1309: https://github.com/MarlinFirmware/Marlin/pull/1309"
+	
+config: "THERMAL_RUNAWAY_PROTECTION_PERIOD && THERMAL_RUNAWAY_PROTECTION_PERIOD > 0"
+
+bugfix:
+
+  repo: https://github.com/MarlinFirmware/Marlin.git
+
+  hash: 30248214c7fd52333d1c71bebe5ede40dbd76011
+
+  source: patterns "overflow"
+
+  fix-in: code
+
+loc: Marlin/
+
+trace: !!trace |
+
+    . call  Marlin/temperature.cpp:1017: void thermal_runaway_protection(...)
+	. 1052:  else if ( (millis() - *timer) > (period_seconds) * 1000) // Comparing an unsigned long with an integer...
+	
+
