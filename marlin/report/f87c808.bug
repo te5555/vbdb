@@ -10,7 +10,7 @@ descr:
 	TEMP_RESIDENCY_TIME's value is set as default to 30. It seems that when it is set to be 32 or larger,
 	the timer overflows. 
 	
-	"
+	Issue 55: https://github.com/MarlinFirmware/Marlin/issues/55"
 	
 config: "TEMP_RESIDENCY_TIME"
 
