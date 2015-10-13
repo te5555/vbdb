@@ -4,17 +4,10 @@
 
 #define TEMP_RESIDENCY_TIME 30
 
-void process_commands(){
-	
-         
-    }
-}
-
 int main(int argc, char **argv)
 {
   #ifdef TEMP_RESIDENCY_TIME
-	unsigned long millis; 	
-	millis = time(); 
+	unsigned long millis = 123456789l;
     long residencyStart;
     residencyStart = -1;
     /* continue to loop until we have reached the target temp   
