@@ -26,6 +26,6 @@ loc: Marlin/
 trace: !!trace |
 
 	. call 	ultralcd.pde:2667: char *ftostr51(float &x)
-	. 2669 long xx=x*10;		
+	. 2669 int xx=x*10;		
  
 
