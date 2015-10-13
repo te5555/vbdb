@@ -17,8 +17,5 @@ int e = 0;
 #else
 pid_output = 0;
 #endif
-
-
 	return 0;
 }
-
