@@ -10,17 +10,19 @@ descr:
 	Marlin/Marlin_main.cpp (which uses Configuration.h at compilation time) in a context 
 	where the presence of AUTO_BED_LEVELING_GRID is not absolutely necessary.
     is not guaranteed. Thus, if AUTO_BED_LEVELING is forcefully disabled, the compiler cannot
-    find any definition for *_PROBE_BED_POSITION."
+    find any definition for *_PROBE_BED_POSITION.
+	
+	Issue 1547: https://github.com/MarlinFirmware/Marlin/issues/1547"
 
 config: "AUTO_BED_LEVELING && !AUTO_BED_LEVELING_GRID"
 
 bugfix:
 
-  repo: https://github.com/MarlinFirmware/Marlin/commit/e30bfedce4d3565e880cd76589665f322c6ef788
+  repo: https://github.com/MarlinFirmware/Marlin.git
 
   hash: e30bfedce4d3565e880cd76589665f322c6ef788
 
-  source: patterns "AUTO_" "fix" "undefined" "error" "-#ifdef" "+#ifdef"
+  source: patterns "fix" "undefined" "error"
 
   fix-in: code
 
@@ -28,6 +30,6 @@ loc: Marlin/
 
 trace: !!trace |
 
-    . Marlin_main.cpp: In function 'void process_commands()':
-	  Marlin_main.cpp:1737: error: 'LEFT_PROBE_BED_POSITION' was not declared in this scope
+    . call Marlin_main.cpp:1414: void process_commands()
+	. 1737: error: int left_probe_bed_position=LEFT_PROBE_BED_POSITION;
 
