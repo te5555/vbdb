@@ -13,8 +13,7 @@ void Config_PrintSettings(bool forReplay){
 #ifdef MESH_BED_LEVELING
     SERIAL_ECHOPAIR(" X", MESH_NUM_X_POINTS); // ERROR
     SERIAL_ECHOPAIR(" Y", MESH_NUM_Y_POINTS); // ERROR
-    SERIAL_EOL;
-  #endif
+#endif
 
 }
 

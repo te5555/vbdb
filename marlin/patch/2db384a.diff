@@ -9,6 +9,6 @@ diff --git a/simple/2db384a.c b/simple/2db384a.c
 -    SERIAL_ECHOPAIR(" Y", MESH_NUM_Y_POINTS); // ERROR
 +    SERIAL_ECHOPAIR(" X", (unsigned long)MESH_NUM_X_POINTS); 
 +    SERIAL_ECHOPAIR(" Y", (unsigned long)MESH_NUM_Y_POINTS); 
-     SERIAL_EOL;
-   #endif
+ #endif
  
+ }
