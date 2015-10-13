@@ -15,7 +15,7 @@
 void getCode() 
 {
 #ifdef SDSUPPORT
-	char time[30] = "time_here"
+	char time[30] = "time_here";
     lcd_setstatus(time, true);
 #endif
 }

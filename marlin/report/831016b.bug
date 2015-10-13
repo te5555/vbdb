@@ -27,8 +27,7 @@ loc: Marlin/
 trace: !!trace |
 
 	. call 	Marlin_main.cpp:698: void get_command()
-    . 849:  error: too many arguments to function ‘void lcd_setstatus(const char)’
-	. 849:  lcd_setstatus(time, true);
+    . 849:  lcd_setstatus(time, true);
 	. call 	ultra_lcd.h:102: FORCE_INLINE void lcd_setstatus(const char* message) {}
 	
 			
