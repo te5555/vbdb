@@ -13,6 +13,7 @@
   #endif
 #endif
 
-void main(){
-
+int main(void)
+{
+return 0;
 }
