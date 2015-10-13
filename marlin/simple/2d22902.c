@@ -1,6 +1,6 @@
 #include <string.h>
 
-static char *strchr_pointer; // just a pointer to find chars in the command string like X, Y, Z, E, etc
+static char *strchr_pointer = "eiffel~1.gco*57";
 
 void process_commands()
 {

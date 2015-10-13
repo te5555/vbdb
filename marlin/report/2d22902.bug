@@ -1,14 +1,13 @@
 
-type: Checksum truncation
+type: BehaviorViolation
 
 descr:
 
-    "Truncate checksum function was problematic when SDSUPPORT is enabled
+    "String is truncated when SDSUPPORT is enabled 
     
     Positioning of string terminator to truncate checksum from the commands
-	(e.g. N510 M23 eiffel~1.gco*57)
 	is off by one, causing the last letter of the actual command to be truncated
-	instead of just the checksum. (e.g. eiffel~1.gc)
+	instead of just the checksum.
 
 	This caused checksummed commands targeting existing files to fail since 
 	the last letter of the filename was truncated.
@@ -20,7 +19,7 @@ config: "SDSUPPORT"
 
 bugfix:
 
-  repo: https://github.com/MarlinFirmware/Marlin/commit/2d22902d080b08c65ebdf5f8b3f03529ccd58144
+  repo: https://github.com/MarlinFirmware/Marlin.git
 
   hash: 2d22902d080b08c65ebdf5f8b3f03529ccd58144
 
@@ -32,7 +31,7 @@ loc: Marlin/
 
 trace: !!trace |
 
-    . Send: N510 M23 eiffel~1.gco*57 // this is an M command (M23) to open a file
-	  Recv: echo:Now fresh file: eiffel~1.gc -- the firmware truncated the filename
- 
+    . call  Marlin/Marlin_main.cpp:1155: void process_commands()
+	. call 	1635: else if(code_seen('M'))
+	. 1696:	*(starpos-1)='\0';
 
