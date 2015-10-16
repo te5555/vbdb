@@ -130,3 +130,4 @@ WrongFunArgNum:
 
     text: "wrong number of arguments in function application"
     class: TypeError
+    cwe: 685
