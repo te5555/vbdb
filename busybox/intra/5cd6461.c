@@ -38,5 +38,6 @@ int main(int argc, char** argv)
 #ifdef CONFIG_FEATURE_HTTPD_CGI
   if (request != request_GET)
     printf("%ld\r\n", total); //ERROR
+#endif
   return 0;
 }
