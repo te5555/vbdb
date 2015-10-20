@@ -38,9 +38,10 @@ IncompatibleType:
     cwe: 843
 
 ImproperInitialization:
-	text: "improper initialization"
-	class: CompilerWarning
-	cwe: 665
+
+    text: "improper initialization"
+    class: CompilerWarning
+    cwe: 665
 
 OutOfBoundsRead:
 

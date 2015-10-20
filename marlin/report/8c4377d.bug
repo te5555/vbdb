@@ -31,6 +31,6 @@ trace: !!trace |
     . call  Marlin/temperature.cpp:406: void manage_heater()
     . 452:  #define SERIAL_ECHO_START(" PIDDEBUG ")
     // SERIAL_ECHO_START does not take any parameters
-    . call 	Marlin.h:77: error: void value not ignored as it ought to be
-             #define SERIAL_ECHO_START (serialprintPGM(echomagic))
-             temperature.cpp:452:5: note: in expansion of macro      'SERIAL_ECHO_START'
+    . ERROR Marlin.h:77: error: void value not ignored as it ought to be
+            // #define SERIAL_ECHO_START (serialprintPGM(echomagic))
+            // temperature.cpp:452:5: note: in expansion of macro      'SERIAL_ECHO_START'
