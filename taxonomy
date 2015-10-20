@@ -37,6 +37,11 @@ IncompatibleType:
     class: CompilerWarning
     cwe: 843
 
+ImproperInitialization:
+	text: "improper initialization"
+	class: CompilerWarning
+	cwe: 665
+
 OutOfBoundsRead:
 
     text: "read out of the intended bounds"
