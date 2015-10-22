@@ -4,16 +4,16 @@ type: BehaviorViolation
 descr:
 
     "String is truncated when SDSUPPORT is enabled 
-    
+
     Positioning of string terminator to truncate checksum from the commands
-	is off by one, causing the last letter of the actual command to be truncated
-	instead of just the checksum.
+    is off by one, causing the last letter of the actual command to be truncated
+    instead of just the checksum.
 
-	This caused checksummed commands targeting existing files to fail since 
-	the last letter of the filename was truncated.
+    This caused checksummed commands targeting existing files to fail since 
+    the last letter of the filename was truncated.
 
-	Issue 520 on Octoprint though it is a Marlin bug: https://github.com/foosel/OctoPrint/issues/520"
-	Discussion thread: https://groups.google.com/forum/#!topic/octoprint/C7e_HRaflUM
+    Issue 520 on Octoprint though it is a Marlin bug: https://github.com/foosel/OctoPrint/issues/520"
+    Discussion thread: https://groups.google.com/forum/#!topic/octoprint/C7e_HRaflUM
 
 config: "SDSUPPORT"
 
@@ -32,6 +32,5 @@ loc: Marlin/
 trace: !!trace |
 
     . call  Marlin/Marlin_main.cpp:1155: void process_commands()
-	. call 	1635: else if(code_seen('M'))
-	. 1696:	*(starpos-1)='\0';
-
+    . 1635: else if(code_seen('M'))
+    . 1696: *(starpos-1)='\0';
