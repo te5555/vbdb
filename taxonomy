@@ -86,6 +86,12 @@ SysfsApiViolation:
    text: "SysFS API violation"
    class: ApiViolation
 
+StackBasedBufferOverflow:
+
+    text: "Stack based buffer overflow"
+    class: MemoryError
+    cwe: 121
+
 UndeclaredIdentifier:
 
    text: "undeclared identifier"
