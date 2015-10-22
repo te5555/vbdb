@@ -28,5 +28,5 @@ trace: !!trace |
 
     . call  Marlin/Marlin.pde:521: void process_comands()
     . 806:  case 109: 
-    . 845: 	while((residencyStart == -1) ||
+    . 845:  while((residencyStart == -1) ||
     . ERORR: Marlin.pde:846:    (residencyStart > -1 && (millis() - residencyStart) < TEMP_RESIDENCY_TIME*1000) )
