@@ -1,5 +1,5 @@
 
-type: BehaviorViolation
+type: StackBasedBufferOverflow
 
 descr:
 
@@ -26,7 +26,7 @@ loc: Marlin/
 
 trace: !!trace |
 
-    . call 	cardreader.cpp:49:  void CardReader::lsDive()
+    . call  cardreader.cpp:49:  void CardReader::lsDive()
     . 59: // Allocate enough stack space for the full path to a folder
     . 60:  int len = strlen(prepend) + FILENAME_LENGTH + 1; 
           //This does not consider the last appended trailing slash (line 74) in the allocation of memory, resulting in a stack buffer overflow
