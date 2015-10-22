@@ -7,7 +7,7 @@ descr:
 
     If SDSUPPORT is enabled, an error occurs due to the omission of allocating space 
     for / character for the full path of the item that it is read.  
-   	
+    
     Issue 2434: https://github.com/MarlinFirmware/Marlin/issues/2434"
 
 config: "SDSUPPORT"
