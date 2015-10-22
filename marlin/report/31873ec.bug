@@ -5,7 +5,7 @@ descr:
 
     "The LCD can display only around max 320.00 but the users want to see more fine grained steps
 
-    It is an 16 bit integer overflow problem. The max value the display can show is something like 320.00.	
+    It is an 16 bit integer overflow problem. The max value the display can show is something like 320.00.
     
     Issue 201: https://github.com/MarlinFirmware/Marlin/issues/201"
 
@@ -25,5 +25,5 @@ loc: Marlin/
 
 trace: !!trace |
 
-	. call 	ultralcd.pde:2667: char *ftostr51(float &x)
-	. ERROR ultralcd.pde:2669  int xx=x*10;		
+    . call  ultralcd.pde:2667: char *ftostr51(float &x)
+    . ERROR ultralcd.pde:2669  int xx=x*10;
