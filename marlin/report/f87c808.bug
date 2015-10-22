@@ -1,17 +1,15 @@
 
-type: BehaviorViolation
+type: IntegerOverflow
 
 descr:
 
-    "In the while loop the timer overflows and nothing happens due to wrong comparison of an int with a long 
+    "In the while loop the timer overflows if TEMP_RESIDENCY_TIME is larger than 32 
     
-	In the while loop nothing will happen because of incompatibility of the types of the variables being compared. 
-    TEMP_RESIDENCY_TIME is declared as int, but millis() function returns an unsigned long. 
-	TEMP_RESIDENCY_TIME's value is set as default to 30. It seems that when it is set to be 32 or larger,
-	the timer overflows. 
-	
-	Issue 55: https://github.com/MarlinFirmware/Marlin/issues/55"
-	
+    When TEMP_RESIDENCY_TIME is set to be 32 or larger, the timer overflows
+    yielding always false in the comparison in the while condition. 
+    
+    Issue 55: https://github.com/MarlinFirmware/Marlin/issues/55"
+
 config: "TEMP_RESIDENCY_TIME"
 
 bugfix:
@@ -29,10 +27,6 @@ loc: Marlin/
 trace: !!trace |
 
     . call  Marlin/Marlin.pde:521: void process_comands()
-	. 806:  case 109: 
-	. 845: 	while((residencyStart == -1) ||
-	. 846:		(residencyStart > -1 && (millis() - residencyStart) < TEMP_RESIDENCY_TIME*1000) ) // TEMP_RESIDENCY_TIME*1000 is compared to an unsigned long
-            
-			
- 
-
+    . 806:  case 109: 
+    . 845: 	while((residencyStart == -1) ||
+    . ERORR: Marlin.pde:846:    (residencyStart > -1 && (millis() - residencyStart) < TEMP_RESIDENCY_TIME*1000) )
