@@ -5,7 +5,7 @@ diff --git a/simple/31873ec.c b/simple/31873ec.c
  //  convert float to string with +1234.5 format
  char *ftostr51(float x)
  {
--  int xx=x*10;
+-  int16_t xx=x*10;
 +  long xx=x*10;
    conv[0]=(xx>=0)?'+':'-';
    xx=abs(xx);

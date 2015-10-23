@@ -4,7 +4,7 @@ int main(int argc, char **argv)
 {
 #ifdef ULTRA_LCD
   float x = 512.5f;
-  int xx=x*10;
+  int16_t xx=x*10;
   conv[0]=(xx>=0)?'+':'-';
   xx=abs(xx);
   conv[1]=(xx/10000)%10+'0';
