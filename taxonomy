@@ -37,6 +37,11 @@ IncompatibleType:
     class: CompilerWarning
     cwe: 843
 
+IntegerOverflow:
+    text: "integer overflow"
+    class: UndefinedBehaviour
+    cwe: 190
+
 ImproperInitialization:
 
     text: "improper initialization"
@@ -81,6 +86,12 @@ SysfsApiViolation:
 
    text: "SysFS API violation"
    class: ApiViolation
+
+StackBasedBufferOverflow:
+
+    text: "Stack based buffer overflow"
+    class: MemoryError
+    cwe: 121
 
 UndeclaredIdentifier:
 
