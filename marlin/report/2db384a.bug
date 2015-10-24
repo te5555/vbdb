@@ -6,9 +6,9 @@ descr:
     "Macro function fails due to wrong parameter type.
 
     SERIAL_ECHOPAIR macro is defined to take two parameters, a string and a float, double or unsigned long.
-	The macro is invoked giving it as a second parameter an integer, thus the error.
+    The macro is invoked giving it as a second parameter an integer, thus the error.
 
-	Issue 2004: https://github.com/MarlinFirmware/Marlin/issues/2004 "
+    Issue 2004: https://github.com/MarlinFirmware/Marlin/issues/2004 "
 
 config: "!DISABLE_M503 && MESH_BED_LEVELING"
 
