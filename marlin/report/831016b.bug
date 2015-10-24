@@ -28,4 +28,3 @@ trace: !!trace |
 
     . call  Marlin_main.cpp:698: void get_command()
     . ERROR: Marlin_main.cpp:849:  lcd_setstatus(time, true);
-    . call  ultra_lcd.h:102: FORCE_INLINE void lcd_setstatus(const char* message) {}

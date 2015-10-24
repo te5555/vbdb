@@ -1,8 +1,5 @@
 #include<stdbool.h>
 
-#ifndef ULTRALCD_H
-#define ULTRALCD_H
-
 #ifdef ULTRA_LCD
  void lcd_setstatus(const char* message, const bool persist) {};
  // more functions
@@ -15,8 +12,8 @@
 void getCode() 
 {
 #ifdef SDSUPPORT
-	char time[30] = "time_here";
-    lcd_setstatus(time, true);
+    char time[30] = "time_here";
+    lcd_setstatus(time, true); // ERROR
 #endif
 }
  
