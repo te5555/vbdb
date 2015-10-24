@@ -12,8 +12,8 @@ descr:
     This caused checksummed commands targeting existing files to fail since 
     the last letter of the filename was truncated.
 
-    Issue 520 on Octoprint though it is a Marlin bug: https://github.com/foosel/OctoPrint/issues/520"
-    Discussion thread: https://groups.google.com/forum/#!topic/octoprint/C7e_HRaflUM
+    Issue 520 on Octoprint though it is a Marlin bug: https://github.com/foosel/OctoPrint/issues/520
+    Discussion thread: https://groups.google.com/forum/#!topic/octoprint/C7e_HRaflUM"
 
 config: "SDSUPPORT"
 
