@@ -1,21 +1,26 @@
 #include <util/delay.h> // http://download.savannah.gnu.org/releases/avr-libc/binary-releases/ for the util/delay library
 #include <stdbool.h>
+#include <stdio.h>
 
-#define X_AXIS=0
-#define Y_AXIS=1
-#define Z_AXIS=0
+#define X_AXIS 0
+#define Y_AXIS 1
+#define Z_AXIS 2
 
-void enable_x axis()
+#define X 0
+#define Y 1
+#define Z 2
+
+void enable_x()
 {
 	printf("%s", "enabling x axis");
 }
 
-void enable_y axis()
+void enable_y()
 {
 	printf("%s", "enabling y axis");
 }
 
-void enable_z axis()
+void enable_z()
 {
 	printf("%s", "enabling z axis");
 }
@@ -30,9 +35,9 @@ void enable_z axis()
     #define BABYSTEP_AXIS(axis, AXIS, INVERT) { \
         enable_## axis(); \
         uint8_t old_pin = AXIS; \
-		//more functions here \
+        /* more functions here */ \
         _delay_us(1U); \ 
-        //more functions here \
+        /* more functions here */ \
       }
 
     switch(axis) {
@@ -58,9 +63,9 @@ void enable_z axis()
           enable_z();
           //setup new step
           //functions to move the x,y,z axis
-		  _delay_us(1U);
+          _delay_us(1U);
           //functions to move the x,y,z axis
-		  
+
         #endif
 
       } break;
@@ -73,6 +78,8 @@ void enable_z axis()
 
 int main(void) 
 {
-	babystep(0, false);
-	return 0;
+#ifdef BABYSTEPPING
+    babystep(0, false);
+#endif
+    return 0;
 }
