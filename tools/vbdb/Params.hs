@@ -2,5 +2,5 @@
 module Params where
 
 paramNOTESDIR, paramBENCHSDIR :: FilePath
-paramNOTESDIR  = "/home/iago/prj/vbdb/report/"
-paramBENCHSDIR = "/home/iago/prj/vbdb/simple/"
+paramNOTESDIR  = "/home/iago/p/vbdb/linux/report/"
+paramBENCHSDIR = "/home/iago/p/vbdb/linux/simple/"

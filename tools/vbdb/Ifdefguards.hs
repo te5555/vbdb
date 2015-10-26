@@ -13,18 +13,16 @@ import           System.Process
                  , waitForProcess
                  )
 
-benchsdir = "/home/iago/phd/spl-bugs/simple/"
+findIfdefPatterns :: FilePath -> IO [Pc]
+findIfdefPatterns benchsDir = grepIfdefs benchsDir >>= return . map parseLine . lines
 
-findIfdefPatterns :: IO [Pc]
-findIfdefPatterns = grepIfdefs >>= return . map parseLine . lines
-
-grepIfdefs :: IO String
-grepIfdefs = do
+grepIfdefs :: FilePath -> IO String
+grepIfdefs benchsDir = do
   (_,Just out,_,ph) <- createProcess cmd{std_out=CreatePipe}
   waitForProcess ph
   hGetContents out
   where cmd = shell $ "egrep \"#(el)?if\" -R "
-                        ++ benchsdir ++ "*.c"
+                        ++ benchsDir ++ "/*.c"
 
 parseLine :: String -> Pc
 parseLine = parsePc . BC.pack . takeGuard . stripLoc

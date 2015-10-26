@@ -31,17 +31,17 @@ onFilesM :: FilePath -> (FilePath -> Bool) -> ([FilePath] -> IO a) -> IO a
 onFilesM dir sel f = f =<< return . filter sel
                        =<< getDirectoryContents dir
 
-onNotesM :: ([Note] -> IO a) -> IO a
-onNotesM f = onFilesM paramNOTESDIR isNoteFile $ \fps -> f =<< mapM readNote fps
+onNotesM :: FilePath -> ([Note] -> IO a) -> IO a
+onNotesM notesPath f = onFilesM notesPath isNoteFile $ \fps -> f =<< mapM readNote fps
 
-onNotesPrintM :: PP t => ([Note] -> IO t) -> IO ()
-onNotesPrintM f = onNotesM (f >=> putStrLn . pp)
+onNotesPrintM :: PP t => FilePath -> ([Note] -> IO t) -> IO ()
+onNotesPrintM notesPath f = onNotesM notesPath (f >=> putStrLn . pp)
 
-onNotesPrint :: PP t => ([Note] -> t) -> IO ()
-onNotesPrint f = onNotesM (putStrLn . pp . f)
+onNotesPrint :: PP t => FilePath -> ([Note] -> t) -> IO ()
+onNotesPrint notesPath f = onNotesM notesPath (putStrLn . pp . f)
 
-onNotes :: ([Note] -> a) -> IO a
-onNotes f = onNotesM (return . f)
+onNotes :: FilePath -> ([Note] -> a) -> IO a
+onNotes notesPath f = onNotesM notesPath (return . f)
 
 onBenchsM :: ([FilePath] -> IO a) -> IO a
 onBenchsM = onFilesM paramBENCHSDIR isBenchFile
@@ -92,8 +92,8 @@ f_loc    = YStr "loc"
 
 -- * Check
 
-checkNotes :: IO ()
-checkNotes = onFilesM paramNOTESDIR isNoteFile $ \notes_fp -> do
+checkNotes :: FilePath -> FilePath -> IO ()
+checkNotes dbPath prjPath = onFilesM (dbPath </> prjPath </> "report") isNoteFile $ \notes_fp -> do
   forM_ notes_fp $ \fp -> do
     putStr $ fp ++ ": "
     note <- readNote fp
