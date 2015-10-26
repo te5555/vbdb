@@ -27,10 +27,10 @@ bugfix:
 
   fix-in: code
 
-loc: Marlin/
+loc: main
 
 trace: !!trace |
 
-    . call  Marlin/Marlin_main.cpp:1155: void process_commands()
+    . call  Marlin_main.cpp:1155: void process_commands()
     . 1635: else if(code_seen('M'))
-    . 1696: *(starpos-1)='\0';
+    . ERROR 1696: *(starpos-1)='\0';
