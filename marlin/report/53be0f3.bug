@@ -24,7 +24,7 @@ bugfix:
 
   fix-in: code
 
-loc: movement
+loc: movement/
 
 trace: !!trace |
     . call stepper.cpp:1136:void babystep()
