@@ -20,9 +20,9 @@ bugfix:
 
   fix-in: mapping
 
-loc: Marlin/
+loc: configuration/
 
 trace: !!trace |
 
-    . call  Marlin/configuration_store.cpp:242: void manage_heater()
+    . call  configuration_store.cpp:242: void manage_heater()
     . ERROR 277:  zprobe_zoffset = -Z_PROBE_OFFSET_FROM_EXTRUDER;
