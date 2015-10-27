@@ -26,9 +26,9 @@ bugfix:
 
   fix-in: code
 
-loc: Marlin/
+loc: main/
 
 trace: !!trace |
 
     . call Marlin_main.cpp:1414: void process_commands()
-    . 1737: error: int left_probe_bed_position=LEFT_PROBE_BED_POSITION;
+    . ERROR 1737: int left_probe_bed_position=LEFT_PROBE_BED_POSITION;
