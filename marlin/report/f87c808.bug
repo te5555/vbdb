@@ -22,11 +22,11 @@ bugfix:
 
   fix-in: code
 
-loc: Marlin/
+loc: main/
 
 trace: !!trace |
 
-    . call  Marlin/Marlin.pde:521: void process_comands()
+    . call  Marlin.pde:521: void process_comands()
     . 806:  case 109: 
     . 845:  while((residencyStart == -1) ||
-    . ERORR: Marlin.pde:846:    (residencyStart > -1 && (millis() - residencyStart) < TEMP_RESIDENCY_TIME*1000) )
+    . ERORR 846:    (residencyStart > -1 && (millis() - residencyStart) < TEMP_RESIDENCY_TIME*1000) )
