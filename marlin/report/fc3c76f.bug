@@ -19,9 +19,9 @@ bugfix:
 
   fix-in: code
 
-loc: Marlin/
+loc: temperature/
 
 trace: !!trace |
 
-    . temperature.cpp:87: static TRState thermal_runaway_bed_state_machine = { TRInactive, TRInactive, TRInactive, TRInactive };
+    . ERROR temperature.cpp:87: static TRState thermal_runaway_bed_state_machine = { TRInactive, TRInactive, TRInactive, TRInactive };
     // static scalar object thermal_runaway_bed_state_machine needs one element in initializer
