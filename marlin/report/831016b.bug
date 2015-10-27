@@ -22,7 +22,7 @@ bugfix:
 
   fix-in: code
 
-loc: Marlin/
+loc: lcd/
 
 trace: !!trace |
 
