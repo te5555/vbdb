@@ -25,7 +25,7 @@ bugfix:
 
   fix-in: mapping
 
-loc: Marlin/
+loc: movement/
 
 trace: !!trace |
 
