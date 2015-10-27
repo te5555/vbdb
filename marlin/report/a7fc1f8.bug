@@ -22,7 +22,7 @@ bugfix:
 
   fix-in: mapping
 
-loc: Marlin/
+loc: cardreader/
 
 trace: !!trace |
 
