@@ -1,0 +1,34 @@
+
+type: SegFault
+
+descr:
+
+    Use of uninitialized resource causing a potential segmentation fault.
+
+    Function cgi_handler passes a request_rec pointer to function cgi_bucket_create,
+    which tries to access members of the request_rec struct (for example, pool).
+
+keywords:
+
+config: !APR_FILES_AS_SOCKETS
+
+bugfix:
+
+  repo: git://git.apache.org/httpd.git
+
+  hash: bbeb0516cf06e118c27aa5953983c8171ba2777b
+
+  source: patterns "segfault"
+
+  fix-in: code
+
+trace: !!trace |
+    . call modules/generators/mod_cgi.c:724:cgi_handler()
+    . // if APR_FILES_AS_SOCKETS is disabled
+    . 908: b = cgi_bucket_create(r, ...);
+    .. call modules/generators/mod_cgi.c:571:cgi_bucket_create()
+    .. ERROR 578: r->pool
+
+loc: modules/generators/
+
+links:
