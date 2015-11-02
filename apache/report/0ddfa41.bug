@@ -7,7 +7,7 @@ descr:
 
 keywords: warning
 
-config: !HAVE_TLS_ALPN
+config: "!HAVE_TLS_ALPN"
 
 bugfix:
 

@@ -7,7 +7,7 @@ descr:
 
 keywords:
 
-config: WIN32
+config: "WIN32"
 
 bugfix:
 

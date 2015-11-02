@@ -9,7 +9,7 @@ descr:
 
 keywords:
 
-config: !SHARED_MODULE
+config: "!SHARED_MODULE"
 
 bugfix:
 

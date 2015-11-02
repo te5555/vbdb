@@ -7,7 +7,7 @@ descr:
 
 keywords:
 
-config: !HAVE_TLSV1_X
+config: "!HAVE_TLSV1_X"
 
 bugfix:
 

@@ -10,7 +10,7 @@ descr:
 
 keywords: format, warning
 
-config: !HAVE_TIMES
+config: "!HAVE_TIMES"
 
 bugfix:
 

@@ -11,7 +11,7 @@ descr:
 
 keywords:
 
-config: HAS_APACHE_REGEX_LIB
+config: "HAS_APACHE_REGEX_LIB"
 
 bugfix:
 

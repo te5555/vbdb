@@ -7,7 +7,7 @@ descr:
 
 keywords:
 
-config: !APR_HAS_SENDFILE
+config: "!APR_HAS_SENDFILE"
 
 bugfix:
 
