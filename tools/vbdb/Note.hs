@@ -32,7 +32,7 @@ onFilesM dir sel f = f =<< return . filter sel
                        =<< getDirectoryContents dir
 
 onNotesM :: FilePath -> ([Note] -> IO a) -> IO a
-onNotesM notesPath f = onFilesM notesPath isNoteFile $ \fps -> f =<< mapM readNote fps
+onNotesM notesPath f = onFilesM notesPath isNoteFile $ \fps -> f =<< mapM (readNote notesPath) fps
 
 onNotesPrintM :: PP t => FilePath -> ([Note] -> IO t) -> IO ()
 onNotesPrintM notesPath f = onNotesM notesPath (f >=> putStrLn . pp)
@@ -93,17 +93,19 @@ f_loc    = YStr "loc"
 -- * Check
 
 checkNotes :: FilePath -> FilePath -> IO ()
-checkNotes dbPath prjPath = onFilesM (dbPath </> prjPath </> "report") isNoteFile $ \notes_fp -> do
-  forM_ notes_fp $ \fp -> do
-    putStr $ fp ++ ": "
-    note <- readNote fp
-    note `seq` putStrLn "ok"
+checkNotes dbPath prjPath =
+  let notesPath = dbPath </> prjPath </> "report" in
+  onFilesM notesPath isNoteFile $ \notes_fp -> do
+    forM_ notes_fp $ \fp -> do
+      putStr $ fp ++ ": "
+      note <- readNote notesPath fp
+      note `seq` putStrLn "ok"
 
 -- * Parsing
 
-readNote :: FilePath -> IO Note
-readNote fp = do
-  f <- B.readFile (paramNOTESDIR </> fp)
+readNote :: FilePath -> FilePath -> IO Note
+readNote notesPath fp = do
+  f <- B.readFile (notesPath </> fp)
   !y <- Y.parseYamlBytes f
   return $ Note { noteHash   = readHash y
                 , noteType   = readType y
