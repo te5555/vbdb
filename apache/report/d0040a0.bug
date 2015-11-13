@@ -1,0 +1,28 @@
+
+type: UndeclaredIdentifier
+
+descr:
+
+    If RLIMIT_NPROC is enabled and all the other features are disabled, it should create the limit_nproc variable, but
+    it will not do that because RLIMIT_NPROC is misspelled (RLMIT_NPROC). The variable limit_nproc is required in send_req function. 
+
+keywords: 
+
+config: "RLIMIT_NPROC && !RLIMIT_CPU && !RLIMIT_DATA && !RLIMIT_VMEM && !RLIMIT_AS"
+
+bugfix:
+
+  repo: git://git.apache.org/httpd.git
+
+  hash: d0040a07aecfbb8029044397b14f19a0796cee0c
+
+  source: patterns "Fix"
+
+  fix-in: mapping
+
+trace: !!trace |
+    . call server/util.c:471: static apr_status_t send_req(...)
+    . ERROR server/util.c:553 req.limits.limit_nproc = *(core_conf->limit_nproc);
+loc:  server/
+
+links:
