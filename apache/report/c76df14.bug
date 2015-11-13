@@ -1,0 +1,28 @@
+
+type: BehavioralViolation
+
+descr:
+
+    The define NEED_ENHANCED_ESCAPES needs to be used for WIN32 or OS2 operating systems, 
+    regardless if the whole apache httpd is cross-compiled or not. 
+
+keywords: 
+
+config: "CROSS_COMPILE && (WIN32 || OS2)"
+
+bugfix:
+
+  repo: git://git.apache.org/httpd.git
+
+  hash: c76df14dfb451981f66ad47af26574faac980db5
+
+  source: patterns "fix" "defined"
+
+  fix-in: code
+
+trace: !!trace |
+    . ERROR server/gen_test_char.c:33: #define NEED_ENHANCED_ESCAPE
+
+loc: server/
+
+links:
