@@ -1,0 +1,28 @@
+
+type: UndefinedSymbol
+
+descr:
+
+    In function macro ap_do_log_perror__ there is a call to function ap_do_log_perror. However, there is no 
+    function with that name, the function's correct name being ap_log_perror_ . 
+
+keywords: fix defined
+
+config: "__STDC_VERSION__ >= 199901L && defined(APLOG_MAX_LOGLEVEL)"
+
+bugfix:
+
+  repo: git://git.apache.org/httpd.git
+
+  hash: 3407eccc3219acfc9b3fc2735acd8412d6cc26da
+
+  source: patterns "fix" "defined" 
+
+  fix-in: code
+
+trace: !!trace |
+    . ERROR http_log.h.c:318:ap_do_log_perror(...);
+
+loc: include/
+
+links:
