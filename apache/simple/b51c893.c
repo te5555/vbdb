@@ -15,7 +15,9 @@ int ap_reopen_scoreboard()
   }
 #endif
 
-  strcpy(shm, ap_scoreboard_shm);
+  if (*shm) {
+    *shm = ap_scoreboard_shm;
+  }
 
   return 1;
 }

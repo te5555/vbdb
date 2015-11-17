@@ -7,7 +7,7 @@ descr:
 
 keywords:
 
-config: !APR_HAS_SHARED_MEMORY
+config: "!APR_HAS_SHARED_MEMORY"
 
 bugfix:
 
