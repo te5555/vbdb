@@ -7,7 +7,7 @@ descr:
 
 keywords:
 
-config: HAVE_ECC  || (HAVE_ECC  && !SSL_CTX_set_ecdh_auto)
+config: HAVE_ECC
 
 bugfix:
 
