@@ -1,13 +1,17 @@
 #include <stdlib.h>
-#include <string.h>
 
-char *rmm_addr;
+long rmm_addr = 99999999999999999;
+
+void apr_rmm_addr_get(char *ptr)
+{
+
+}
 
 void util_ald_alloc()
 {
 #if APR_HAS_SHARED_MEMORY
   /* allocate from shared memory */
-  strcat(rmm_addr, "something");
+  apr_rmm_addr_get((char*)calloc(rmm_addr, sizeof(char)));
 #else
   // do something
 #endif
