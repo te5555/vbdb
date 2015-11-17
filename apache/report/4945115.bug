@@ -9,7 +9,7 @@ descr:
 
 keywords:
 
-config: (DEBUG_CGI && OS2) || (DEBUG_CGI && !OS2)
+config: DEBUG_CGI
 
 bugfix:
 
