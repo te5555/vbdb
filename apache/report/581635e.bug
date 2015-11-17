@@ -11,7 +11,7 @@ descr:
 
 keywords:
 
-config: !APR_HAVE_IPV6
+config: "!APR_HAVE_IPV6"
 
 bugfix:
 
