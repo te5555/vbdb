@@ -11,7 +11,7 @@ descr:
 
 keywords:
 
-config: !APACHE_HTTP_LOG_H && !HAVE_SYSLOG
+config: "!HAVE_SYSLOG"
 
 bugfix:
 

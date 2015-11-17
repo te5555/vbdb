@@ -1,11 +1,8 @@
-#ifndef APACHE_HTTP_LOG_H
-
 #define APLOG_LEVELMASK 1
 #define APLOG_NOTICE 2
 #define APLOG_MAX 3
 
 #ifdef HAVE_SYSLOG
-#include <syslog.h>
 //#include "http_config.h" contains ap_get_server_module_loglevel()
 #define ap_get_server_module_loglevel() do {} while(0)
 #endif
@@ -22,4 +19,3 @@ int main(void)
 
   return 0;
 }
-#endif
