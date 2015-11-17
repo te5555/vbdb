@@ -15,7 +15,7 @@ void cgi_handler(char *r)
 
 int main(void)
 {
-  char *rec = NULL;
-  cgi_handler(rec);
+  char *r = NULL;
+  cgi_handler(r);
   return 0;
 }
