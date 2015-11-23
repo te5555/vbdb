@@ -1,0 +1,34 @@
+
+type: SegFault
+
+descr:
+
+    Segmentation fault when APR_HAS_SHARED_MEMORY.
+
+    cache->rmm_addr can be uninitialized on calling apr_rmm_addr_get,
+    leading a segfault.
+
+keywords:
+
+config: APR_HAS_SHARED_MEMORY
+
+bugfix:
+
+  repo: git://git.apache.org/httpd.git
+
+  hash: 9327311d30f34811bb3fab2be81e310e3b6acb22
+
+  source: patterns "segfault"
+
+  fix-in: code
+
+trace: !!trace |
+    . call modules/experimental/util_ldap_cache_mgr.c:211:util_ald_create_caches()
+    . 219: util_ald_create_cache()
+    . call modules/experimental/util_ldap_cache_mgr.c:252:util_ald_create_cache()
+    . // if APR_HAS_SHARED_MEMORY is enabled
+    . ERROR 267: apr_rmm_addr_get(st->cache_rmm, ...);
+
+loc: modules/experimental/
+
+links:
