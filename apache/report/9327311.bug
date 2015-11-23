@@ -38,4 +38,4 @@ loc: modules/experimental/
 
 links: !!links |
 
-    * [Relocatable Memory Management Routines](Relocatable Memory Management Routines)
+    * [Relocatable Memory Management Routines](https://apr.apache.org/docs/apr/2.0/group___a_p_r___util___r_m_m.html)
