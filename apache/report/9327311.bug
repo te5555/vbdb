@@ -23,12 +23,19 @@ bugfix:
   fix-in: code
 
 trace: !!trace |
-    . call modules/experimental/util_ldap_cache_mgr.c:211:util_ald_create_caches()
-    . 219: util_ald_create_cache()
-    . call modules/experimental/util_ldap_cache_mgr.c:252:util_ald_create_cache()
-    . // if APR_HAS_SHARED_MEMORY is enabled
-    . ERROR 267: apr_rmm_addr_get(st->cache_rmm, ...);
+    . call modules/experimental/util_ldap.c:458:util_ldap_cache_comparedn()
+    . 471: util_ldap_state_t *st = (util_ldap_state_t *)ap_get_module_config(r->server->module_config, &ldap_module);
+    . // st->cache_rmm may be NULL
+    . 482: curl = util_ald_create_caches(st, url);
+    .. call modules/experimental/util_ldap_cache_mgr.c:211:util_ald_create_caches()
+    .. 219: util_ald_create_cache()
+    ... call modules/experimental/util_ldap_cache_mgr.c:252:util_ald_create_cache()
+    ... // if APR_HAS_SHARED_MEMORY is enabled
+    ... // apr_rmm_addr_get will dereference its first argument
+    ... ERROR 267: apr_rmm_addr_get(st->cache_rmm, ...);
 
 loc: modules/experimental/
 
-links:
+links: !!links |
+
+    * [Relocatable Memory Management Routines](Relocatable Memory Management Routines)
