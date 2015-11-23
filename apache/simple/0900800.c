@@ -4,7 +4,10 @@
 
 #ifdef HAVE_SYSLOG
 //#include "http_config.h" contains ap_get_server_module_loglevel()
+void ap_get_server_module_loglevel();
+#if !defined(AP_DEBUG)
 #define ap_get_server_module_loglevel() do {} while(0)
+#endif /* AP_DEBUG */
 #endif
 
 int main(void)
