@@ -4,7 +4,7 @@ long rmm_addr = 99999999999999999;
 
 void apr_rmm_addr_get(char *ptr)
 {
-
+  *ptr = '\0';
 }
 
 void util_ald_alloc()

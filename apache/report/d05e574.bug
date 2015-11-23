@@ -31,7 +31,8 @@ trace: !!trace |
     .. 281: util_ald_alloc()
     ... call modules/experimental/util_ldap_cache_mgr.c:95:util_ald_alloc()
     ... // if APR_HAS_SHARED_MEMORY is enabled
-    ... ERROR 102: apr_rmm_addr_get(st->cache_rmm, ...);
+    ... // the result of apr_rmm_calloc will be dereferenced without checking if it is non NULL.
+    ... ERROR 102: return (void *)apr_rmm_addr_get(cache->rmm_addr, apr_rmm_calloc(cache->rmm_addr, size));
 
 loc: modules/experimental/
 
