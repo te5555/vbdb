@@ -3,12 +3,14 @@ type: UndefinedSymbol
 
 descr:
 
+    Conditional definition of ap_log_perror contains typo that prevents compilation
+
     In function macro ap_do_log_perror__ there is a call to function ap_do_log_perror. However, there is no 
-    function with that name, the function's correct name being ap_log_perror_ . 
+    function with that name, the function's correct name being ap_log_perror_ .
 
-keywords: fix defined
+    The condition __STDC_VERSION__ >= 199901L holds if the compiler accepts C99.
 
-config: "__STDC_VERSION__ >= 199901L && defined(APLOG_MAX_LOGLEVEL)"
+config: "__STDC_VERSION__ >= 199901L && APLOG_MAX_LOGLEVEL"
 
 bugfix:
 
