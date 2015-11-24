@@ -94,6 +94,12 @@ NullDereference:
     class: MemoryError
     cwe: 476
 
+OSCommandInjection:
+
+    text: "OS command injection"
+    class: InputValidation
+    cwe: 78
+
 SysfsApiViolation:
 
    text: "SysFS API violation"
