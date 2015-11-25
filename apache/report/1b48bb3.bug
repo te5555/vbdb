@@ -1,0 +1,31 @@
+
+type: NullDereference
+
+descr:
+
+    apr_rmm_init takes a lock as a parameter (or NULL if no locking is required), and dereferences it at some point. 
+    To this function it is passed an uninitialized pointer to a lock, thus dereferencing a non-initialized pointer 
+    leads to memory errors. 
+
+keywords:
+
+config: "APU_HAS_LDAP && APR_HAS_SHARED_MEMORY "
+
+bugfix:
+
+  repo: git://git.apache.org/httpd.git
+
+  hash: 1b48bb3c1af572fe256473db502663cc2442cf29
+
+  source: patterns "fix" "uninitialized pointer" 
+
+  fix-in: code
+
+trace: !!trace |
+    . call modules/experimental/util_ldap_cache.c:293: apr_status_t util_ldap_cache_init(...)
+    . modules/experimental/util_ldap_cache.c:295: apr_anylock_t rmm_lock;
+    . ERROR modules/experimental/util_ldap_cache.c:306 apr_rmm_init(&util_ldap_rmm, &rmm_lock, ...);
+    
+loc: modules/experimental/
+
+links:
