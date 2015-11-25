@@ -3,8 +3,12 @@ type: UndeclaredIdentifier
 
 descr:
 
-    If RLIMIT_NPROC is enabled and all the other features are disabled, it should create the limit_nproc variable, but
-    it will not do that because RLIMIT_NPROC is misspelled (RLMIT_NPROC). The variable limit_nproc is required in send_req function. 
+    "Misspelling of feature name induces undeclared struct field
+
+    Even if RLIMIT_NPROC is enabled the field limits of cgid_req_t will
+    not be declared, since it is guarded by RLMIT_NPROC (missing an I).
+    But this field is used by the send_req function if RLIMIT_NPROC is
+    enabled."
 
 keywords: 
 
@@ -21,8 +25,12 @@ bugfix:
   fix-in: mapping
 
 trace: !!trace |
-    . call server/util.c:471: static apr_status_t send_req(...)
-    . ERROR server/util.c:553 req.limits.limit_nproc = *(core_conf->limit_nproc);
+    . modules/generators/mod_cgid.c:206: #if defined (RLIMIT_CPU) || defined (RLMIT_NPROC) || defined (RLIMIT_DATA) || defined(RLIMIT_VMEM) || defined(RLIMIT_AS)
+    . modules/generators/mod_cgid.c:207: cgid_rlimit_t limits;
+    . call modules/generators/mod_cgid.c :470:send_req()
+    . modules/generators/mod_cgid.c:550: #ifdef RLIMIT_NPROC
+    . ERROR modules/generators/mod_cgid.c:552: req.limits.limit_nproc = *(core_conf->limit_nproc);
+
 loc:  server/
 
 links:
