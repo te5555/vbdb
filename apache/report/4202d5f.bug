@@ -3,7 +3,10 @@ type: UndeclaredIdentifier
 
 descr:
 
-    The structure has a member const char * certtdb, but a pointer to this struct tries to dereference certdb, which obviously does not exist. 
+    "Misspelled struct field leads to compiler error
+    
+    The structure has a member const char * certtdb, but a pointer to
+    this struct tries to dereference certdb, which obviously does not exist."
 
 keywords: 
 
@@ -20,10 +23,11 @@ bugfix:
   fix-in: code
 
 trace: !!trace |
-    . call modules/experimental/util_ldap.c:241: int util_ldap_connection_open(util_ldap_connection_t *ldc)
+    . include/util_ldap.h:92: typedef struct util_ldap_connection_t
+    . include/util_ldap.h:108: const char *certtdb; 
+    . call modules/experimental/util_ldap.c:241:util_ldap_connection_open()
+    . // certdb != certtdb
     . ERROR  modules/experimental/util_ldap.c:281: if (!ldc->certdb)
-    .. include/util_ldap.h:92: typedef struct util_ldap_connection_t
-    .. include/util_ldap.h:108: const char *certtdb; 
     
 loc:  modules/experimental/
 
