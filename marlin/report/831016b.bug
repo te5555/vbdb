@@ -10,7 +10,7 @@ descr:
 
     Issue 1770: https://github.com/MarlinFirmware/Marlin/issues/1770 "
 
-config: "!ULTRALCD_H && !ULTRA_LCD && SDSUPPORT"
+config: "!ULTRA_LCD && SDSUPPORT"
 
 bugfix:
 
