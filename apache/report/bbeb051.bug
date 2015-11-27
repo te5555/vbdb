@@ -1,12 +1,13 @@
 
-type: SegFault
+type: UseAfterFree
 
 descr:
 
-    Use of uninitialized resource causing a potential segmentation fault.
+    Use of already freed subrequest data could lead to segmentation fault.
 
-    Function cgi_handler passes a request_rec pointer to function cgi_bucket_create,
-    which tries to access members of the request_rec struct (for example, pool).
+    Function cgi_handler may create a CGI bucket using a subrequest. Subrequests
+    may last shorter than the main request, and thus the bucket may end up
+    dereferencing already freed data.
 
 keywords:
 
@@ -27,7 +28,7 @@ trace: !!trace |
     . // if APR_FILES_AS_SOCKETS is enabled
     . 908: b = cgi_bucket_create(r, ...);
     .. call modules/generators/mod_cgi.c:571:cgi_bucket_create()
-    .. ERROR 578: r->pool
+    .. ERROR 604: data->r = r;
 
 loc: modules/generators/
 

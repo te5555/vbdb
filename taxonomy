@@ -60,12 +60,6 @@ FileDescriptorLeak:
     class: MemoryError
     cwe: 403
 
-SegFault:
-
-    text: "Use of Uninitialized Resource"
-    class: MemoryError
-    cwe: 908
-
 MemoryLeak:
 
     text: "fail to release memory before removing last reference to it"

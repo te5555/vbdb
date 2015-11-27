@@ -1,12 +1,12 @@
 
-type: SegFault
+type: NullDereference
 
 descr:
 
     Segmentation fault when APR_HAS_SHARED_MEMORY.
 
     cache->rmm_addr can be uninitialized on calling apr_rmm_addr_get,
-    leading a segfault.
+    leading to a segfault.
 
 keywords:
 
