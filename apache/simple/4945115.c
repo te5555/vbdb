@@ -15,7 +15,8 @@ void run_cgi_child()
   fprintf(dbg, "Environment\n");
 #endif
 
-return; // ERROR: dbg is leaked
+  if(rand() % 2)
+    return; // ERROR: dbg is leaked
 
 #ifdef DEBUG_CGI
   fclose(dbg);
