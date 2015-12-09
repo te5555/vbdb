@@ -1,4 +1,3 @@
-#include <stdlib.h>
 #include <string.h>
 
 char *rmm_addr;
@@ -10,7 +9,6 @@ void util_ald_create_cache(char *rmm_addr)
 #else
   // do something
 #endif
-  // code making use of 'rmm_addr'
 }
 
 void util_ald_create_caches(char *rmm_addr)
