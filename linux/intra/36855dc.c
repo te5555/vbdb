@@ -1,7 +1,7 @@
 int main(int argc, char** argv)
 {
 //  bfin_pm_suspend_mem_enter();
-  int wakeup;
+  int wakeup; // ERROR
 
 #ifndef CONFIG_BF60x
   wakeup = 0;
