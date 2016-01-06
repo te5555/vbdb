@@ -24,7 +24,7 @@ int main(int argc, char** argv)
   #endif
 
   if (preempt_count != preempt_counter) {
-    assert(false);
+    assert(false); // ERROR
   }
   return 0;
 }
