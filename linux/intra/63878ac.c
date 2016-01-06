@@ -20,7 +20,7 @@ int main(int argc, char** argv)
 #ifdef CONFIG_ARCH_OMAP3
     int v;
     assert(_omap3_sram_configure_core_dpll);
-    v = *_omap3_sram_configure_core_dpll;
+    v = *_omap3_sram_configure_core_dpll; // ERROR
 #endif
   }
   return 0;
