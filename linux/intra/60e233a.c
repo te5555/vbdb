@@ -21,6 +21,6 @@ int main(int argc, char** argv)
   if (r)
     return -ENOMEM;
 
-  buf[buflen - 1] = 'x';
+  buf[buflen - 1] = 'x'; // ERROR: buflen == 0, so buf[-1] is written.
   return 0;
 }
