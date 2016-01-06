@@ -38,7 +38,7 @@ int main(int argc, char** argv)
       tmp = nsec;
     } else {
       unsigned long sec = nsec / NSEC_PER_SEC;
-      tmp = (s64)((s32)sec) * NSEC_PER_SEC;
+      tmp = (s64)((s32)sec) * NSEC_PER_SEC; // ERROR
     }
 
     expires = tmp;
