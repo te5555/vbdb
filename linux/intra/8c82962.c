@@ -26,7 +26,7 @@ int main(int argc, char** argv) {
 
   while (1) {
     //err = add_to_pagemap();
-    pm_buffer[pm_pos++] = 0;
+    pm_buffer[pm_pos++] = 0; // ERROR
     if (pm_pos >= pm_len)
       err = PM_END_OF_BUFFER;
     if (err)
