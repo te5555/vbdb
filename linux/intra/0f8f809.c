@@ -35,7 +35,7 @@ int main(int argc, char** argv)
   int i;
 
   for (i = 1; i < PAGE_SHIFT + MAX_ORDER; i++) {
-    int* cache = &kmalloc_caches[i];
+    int* cache = &kmalloc_caches[i]; // ERROR
 
     if (!cache)
       continue;
