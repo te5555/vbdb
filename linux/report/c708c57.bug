@@ -1,5 +1,5 @@
 
-type: IndexOutOfBounds
+type: OutOfBoundsRead
 
 descr:
 

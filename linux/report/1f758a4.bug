@@ -1,5 +1,5 @@
 
-type: NotEnoughMemory
+type: BehaviorViolation
 
 descr:
 

@@ -25,6 +25,12 @@ DoubleLock:
     class: ApiViolation
     cwe: 764
 
+DoubleOpOnResource:
+
+    text: "double operation on resource"
+    class: ApiViolation
+    cwe: 675
+
 FatalAssertionViolation:
 
     text: "assertion violation"
@@ -41,12 +47,6 @@ IntegerOverflow:
     text: "integer overflow"
     class: UndefinedBehaviour
     cwe: 190
-
-ImproperInitialization:
-
-    text: "improper initialization"
-    class: CompilerWarning
-    cwe: 665
 
 OutOfBoundsRead:
 
@@ -71,11 +71,6 @@ MultipleDefinitions:
     text: "function is defined multiple times"
     class: BuildError
 
-NotEnoughMemory:
-
-    text: "cannot allocate memory because there is not enough available"
-    class: MemoryError
-
 NumericTruncation:
 
     text: "numeric truncation"
@@ -94,11 +89,6 @@ OSCommandInjection:
     class: InputValidation
     cwe: 78
 
-SysfsApiViolation:
-
-   text: "SysFS API violation"
-   class: ApiViolation
-
 StackBasedBufferOverflow:
 
     text: "Stack based buffer overflow"
@@ -107,12 +97,12 @@ StackBasedBufferOverflow:
 
 UndeclaredIdentifier:
 
-   text: "undeclared identifier"
+   text: "undeclared identifier/macro/variable"
    class: TypeError
 
 UndefinedSymbol:
 
-    text: "undefined symbol reference"
+    text: "undefined symbol/function reference"
     class: BuildError
 
 UninitializedVariable:

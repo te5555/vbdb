@@ -1,11 +1,11 @@
 
-type: ImproperInitialization
+type: IncompatibleType
 
 descr:
 
     "The variable is defined as a scalar but initialized with an array of values.
 
-    Issue 1800: https://github.com/MarlinFirmware/Marlin/issues/1800 "
+    Issue 1800: https://github.com/MarlinFirmware/Marlin/issues/1800"
 
 config: "HAS_BED_THERMAL_PROTECTION"
 
