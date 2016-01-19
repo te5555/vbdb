@@ -24,7 +24,7 @@
 
 
 #ifndef CONFIG_SLOB
-int kmalloc_caches[KMALLOC_SHIFT_HIGH + 1];
+int* kmalloc_caches[KMALLOC_SHIFT_HIGH + 1];
 #endif
 
 #ifdef CONFIG_LOCKDEP
@@ -34,7 +34,7 @@ static void init_node_lock_keys()
 
   for (i = 1; i < PAGE_SHIFT + MAX_ORDER; i++)
 	{
-	  int* cache = &kmalloc_caches[i]; // (4) ERROR
+	  int* cache = kmalloc_caches[i]; // (4) ERROR
 
 	  if (!cache)
 		continue;
