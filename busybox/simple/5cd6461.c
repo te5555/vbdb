@@ -34,7 +34,7 @@ void handleIncoming(const char *request)
 #endif
 
 #ifdef CONFIG_FEATURE_HTTPD_CGI
-  if (request != request_GET)
+  if (request != request_GET) {
     sendHeaders(HTTP_NOT_IMPLEMENTED);
   }
 #endif
